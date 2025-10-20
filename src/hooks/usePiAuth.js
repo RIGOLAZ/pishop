@@ -1,54 +1,38 @@
-import { useState, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
-export const usePiAuth = () => {
-    const [piUser, setPiUser] = useState(null);
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState(null);
+export function usePiAuth() {
+  const [piUser, setPiUser] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-    // Fonction d'authentification Pi
-    const authenticatePi = useCallback(async () => {
-        if (!window.Pi) {
-            setError('Pi Browser non détecté');
-            return null;
-        }
+  const syncWithSDK = useCallback(() => {
+    if (!window.Pi) return;
+    window.Pi.init({ version: "2.0", sandbox: true /* ou false */ });
+  }, []);
 
-        setIsLoading(true);
-        setError(null);
+  const authenticatePi = useCallback(async () => {
+    if (!window.Pi) throw new Error("SDK Pi absent");
+    const auth = await window.Pi.authenticate(
+      "sapi-etralis", // votre app-signature
+      (p) => p.username
+    );
+    setPiUser(auth.user);
+    setIsAuthenticated(true);
+    return auth.user;
+  }, []);
 
-        try {
-            const scopes = ['username', 'payments', 'wallet_address'];
-            const authResult = await window.Pi.authenticate(scopes, (payment) => {
-                console.warn("Paiement Pi incomplet:", payment);
-            });
-            
-            setPiUser(authResult.user);
-            setIsAuthenticated(true);
-            
-            console.log('✅ Authentification Pi réussie:', authResult.user.username);
-            return authResult;
-            
-        } catch (err) {
-            setError(err.message);
-            setIsAuthenticated(false);
-            return null;
-        } finally {
-            setIsLoading(false);
-        }
-    }, []);
+  /* auto-auth au montage */
+  useEffect(() => {
+    syncWithSDK();
+    if (window.Pi) {
+      window.Pi.init({ version: "2.0", sandbox: true });
+      authenticatePi().catch(() => {});
+    }
+  }, [syncWithSDK, authenticatePi]);
 
-    // Fonction de déconnexion
-    const logoutPi = useCallback(() => {
-        setPiUser(null);
-        setIsAuthenticated(false);
-    }, []);
-
-    return {
-        piUser,
-        isAuthenticated,
-        isLoading,
-        error,
-        authenticatePi,
-        logoutPi
-    };
-};
+  return {
+    piUser,
+    isAuthenticated,
+    authenticatePi,
+    syncWithSDK,
+  };
+}
