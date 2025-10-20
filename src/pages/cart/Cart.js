@@ -1,11 +1,10 @@
-/* ---------------------------------------------------------
-   0.  IMPORTS
------------------------------------------------------------*/
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import axios from "axios";
+import { usePiPayment } from "../../hooks/usePiPayment.js";
+import { usePiAuth } from "../../hooks/usePiAuth.js";
 
 import { currency } from "..";
 import { usePiDetection } from "../../hooks/usePiDetection.js";
@@ -33,7 +32,6 @@ import {
   FaExclamationTriangle,
   FaLock,
   FaUserCheck,
-  FaCheck,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
@@ -67,42 +65,59 @@ const Cart = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { isPiBrowser } = usePiDetection();
-
   const cartItems = useSelector(selectCartItems);
   const cartTotalAmount = useSelector(selectCartTotalAmount);
   const cartTotalQuantity = useSelector(selectCartTotalQuantity);
 
   const [piLoading, setPiLoading] = useState(false);
-  const [piUser, setPiUser] = useState(null);
 
-  /* -----------------------------------------------------
-     4.  SIDE-EFFECTS
-  -------------------------------------------------------*/
+  // Hooks Pi Network
+  const {
+    isProcessing,
+    paymentError,
+    piEnvironment,
+  } = usePiPayment();
+  
+  const {
+    isAuthenticated,
+    syncWithSDK,
+    piUser,
+    authenticatePi
+  } = usePiAuth();
+
+  // Variables de debug (calculées à chaque rendu)
+  const sdkReallyLoaded = typeof window.Pi !== 'undefined';
+  const createPaymentAvailable = sdkReallyLoaded && typeof window.Pi.createPayment === 'function';
+  const authenticateAvailable = sdkReallyLoaded && typeof window.Pi.authenticate === 'function';
+  const hostname = window.location.hostname;
+  const isProduction = hostname === 'sapi.etralis.com';
+
+  // Synchronisation automatique avec le SDK
+  useEffect(() => {
+    console.log('🔄 Cart - Synchronisation avec SDK Pi');
+    syncWithSDK?.();
+  }, [syncWithSDK]);
+
+  // Calcul du panier
   useEffect(() => {
     dispatch(CALCULATE_SUBTOTAL());
     dispatch(CALCULATE_TOTAL_QUANTITY());
     dispatch(SAVE_URL(""));
   }, [cartItems, dispatch]);
 
-  /* auth Pi au montage */
+  // Diagnostic amélioré
   useEffect(() => {
-    if (!window.Pi) return;
-    window.Pi.init({ version: "2.0", sandbox: true });
-    (async () => {
-      try {
-        const auth = await window.Pi.authenticate(
-          ["username", "payments"],
-          onIncompletePaymentFound
-        );
-        setPiUser(auth.user);
-      } catch (e) {
-        console.error("Auth Pi échouée", e);
-      }
-    })();
-  }, []);
+    console.log('🔍 DIAGNOSTIC CART COMPLET:');
+    console.log('- SDK Pi disponible:', sdkReallyLoaded);
+    console.log('- createPayment disponible:', createPaymentAvailable);
+    console.log('- Authentifié:', isAuthenticated);
+    console.log('- Utilisateur:', piUser?.username);
+    console.log('- Pi Browser détecté:', isPiBrowser);
+    console.log('- Environnement Pi:', piEnvironment);
+  }, [isAuthenticated, piUser, isPiBrowser, piEnvironment, sdkReallyLoaded, createPaymentAvailable]);
 
   /* -----------------------------------------------------
-     5.  FONCTIONS MÉTIER
+     4.  FONCTIONS MÉTIER
   -------------------------------------------------------*/
   const generateOrderId = () =>
     `SAPI_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
@@ -117,85 +132,92 @@ const Cart = () => {
     dispatch(ADD_TO_CART(cart));
     toast.success(`${cart.name} ajouté`, { position: "bottom-right", autoClose: 2000 });
   };
+
   const decreaseCart = (cart) => {
     dispatch(DECREASE_CART(cart));
     toast.info(`Quantité réduite`, { position: "bottom-right", autoClose: 2000 });
   };
+
   const removeFromCart = (cart) => {
     dispatch(REMOVE_FROM_CART(cart));
     toast.error(`${cart.name} retiré`, { position: "bottom-right", autoClose: 2000 });
   };
+
   const clearCart = () => {
     dispatch(CLEAR_CART());
     toast.info("Panier vidé", { position: "bottom-right", autoClose: 2000 });
   };
 
   /* -----------------------------------------------------
-     6.  PAIEMENT PI
+     5.  PAIEMENT PI - CORRIGÉ
   -------------------------------------------------------*/
   const handlePiPayment = async () => {
-    if (!isPiBrowser) {
-      toast.error("Ouvre dans Pi Browser", { position: "bottom-right" });
-      return;
-    }
-    if (!piUser) {
-      toast.error("Connecte-toi avec Pi", { position: "bottom-right" });
-      return;
-    }
-    setPiLoading(true);
-    try {
-      const orderId = generateOrderId();
-      const paymentData = {
-        amount: cartTotalAmount,
-        memo: `Commande SAPI - ${orderId}`,
-        metadata: {
-          orderId,
-          items: cartItems.map((i) => ({
-            id: i.id,
-            name: i.name,
-            quantity: i.cartQuantity,
-            price: i.price,
-          })),
-          totalAmount: cartTotalAmount,
-          totalQuantity: cartTotalQuantity,
-        },
-      };
+  if (!isPiBrowser) {
+    toast.error("Ouvre dans Pi Browser");
+    return;
+  }
 
-      const callbacks = {
-        onReadyForServerApproval,
-        onReadyForServerCompletion,
-        onCancel,
-        onError: (err) =>
-          toast.error(`Erreur : ${err.message}`, { position: "bottom-right" }),
-      };
+  setPiLoading(true);
 
-      const payment = await window.Pi.createPayment(paymentData, callbacks);
-
-      /* succès */
-      saveOrder({
-        orderId,
-        items: [...cartItems],
-        totalAmount: cartTotalAmount,
-        totalQuantity: cartTotalQuantity,
-        status: "completed",
-        paymentMethod: "pi_network",
-        createdAt: new Date().toISOString(),
-        txid: payment.transaction.txid,
-      });
-      dispatch(CLEAR_CART());
-      dispatch(INCREMENT_ORDER_STATS({ amount: cartTotalAmount }));
-      navigate(
-        `/checkout-success?order=${orderId}&amount=${cartTotalAmount}&txid=${payment.transaction.txid}`
-      );
-    } catch (e) {
-      toast.error(`Paiement échoué : ${e.message}`, { position: "bottom-right" });
-    } finally {
-      setPiLoading(false);
+  try {
+    if (!isAuthenticated) {
+      await authenticatePi(); // Utilise le hook corrigé
     }
-  };
+
+    const orderId = generateOrderId();
+    
+    const paymentData = {
+      amount: cartTotalAmount,
+      memo: `Commande SAPI - ${orderId}`,
+      metadata: { orderId, items: cartItems }
+    };
+
+    const callbacks = {
+      onReadyForServerApproval,
+      onReadyForServerCompletion: async (paymentId, txid) => {
+  console.log('✅ Paiement complété - paymentId:', paymentId, 'txid:', txid);
+  await onReadyForServerCompletion(paymentId, txid);
+  
+  // Sauvegarde de la commande
+  saveOrder({
+    orderId,
+    items: [...cartItems],
+    totalAmount: cartTotalAmount,
+    totalQuantity: cartTotalQuantity,
+    status: "completed",
+    paymentMethod: "pi_network",
+    createdAt: new Date().toISOString(),
+    txid,
+    paymentId
+  });
+
+  // Nettoyage et redirection AVEC le montant
+  dispatch(CLEAR_CART());
+  dispatch(INCREMENT_ORDER_STATS({ amount: cartTotalAmount }));
+  
+  // Dans handlePiPayment, avant le navigate
+// Sauvegarder les articles temporairement
+localStorage.setItem(`cart_items_${orderId}`, JSON.stringify(cartItems));
+  // CORRECTION : Bien passer le montant dans l'URL
+  navigate(`/checkout-success?order=${orderId}&amount=${cartTotalAmount}&txid=${txid}`);
+},
+      onCancel,
+      onError: (error) => {
+        toast.error(`Erreur: ${error.message}`);
+        setPiLoading(false);
+      }
+    };
+
+    await window.Pi.createPayment(paymentData, callbacks);
+    
+  } catch (error) {
+    toast.error(`Échec: ${error.message}`);
+    setPiLoading(false);
+  }
+};
 
   /* -----------------------------------------------------
-     7.  PANIER VIDE
+     6.  PANIER VIDE
   -------------------------------------------------------*/
   if (cartItems.length === 0) {
     return (
@@ -217,7 +239,7 @@ const Cart = () => {
   }
 
   /* -----------------------------------------------------
-     8.  RENDU PRINCIPAL (ton JSX d'origine)
+     7.  RENDU PRINCIPAL
   -------------------------------------------------------*/
   return (
     <div className={styles.cartContainer}>
@@ -240,6 +262,64 @@ const Cart = () => {
             </div>
           )}
         </div>
+      </div>
+
+      {/* Debug Panel intégré */}
+      <div className={styles.debugPanel}>
+        <h4>🐛 Debug Pi Browser - VÉRIFICATION DIRECTE</h4>
+        <div className={styles.debugGrid}>
+          <div className={styles.debugItem}>
+            <span className={styles.debugLabel}>📍 Domaine:</span>
+            <span className={styles.debugValue}>{hostname}</span>
+          </div>
+          <div className={styles.debugItem}>
+            <span className={styles.debugLabel}>🌍 Environnement:</span>
+            <span className={`${styles.debugValue} ${isProduction ? styles.prod : styles.sandbox}`}>
+              {isProduction ? 'PRODUCTION' : 'SANDBOX'}
+            </span>
+          </div>
+          <div className={styles.debugItem}>
+            <span className={styles.debugLabel}>🔧 SDK Pi:</span>
+            <span className={sdkReallyLoaded ? styles.success : styles.error}>
+              {sdkReallyLoaded ? '✅ Chargé' : '❌ Non chargé'}
+            </span>
+          </div>
+          <div className={styles.debugItem}>
+            <span className={styles.debugLabel}>💳 createPayment:</span>
+            <span className={createPaymentAvailable ? styles.success : styles.error}>
+              {createPaymentAvailable ? '✅ Disponible' : '❌ Indisponible'}
+            </span>
+          </div>
+          <div className={styles.debugItem}>
+            <span className={styles.debugLabel}>🔐 authenticate:</span>
+            <span className={authenticateAvailable ? styles.success : styles.error}>
+              {authenticateAvailable ? '✅ Disponible' : '❌ Indisponible'}
+            </span>
+          </div>
+          <div className={styles.debugItem}>
+            <span className={styles.debugLabel}>🔐 Authentifié:</span>
+            <span className={isAuthenticated ? styles.success : styles.error}>
+              {isAuthenticated ? `✅ ${piUser?.username || 'Utilisateur Pi'}` : '❌ Non'}
+            </span>
+          </div>
+          <div className={styles.debugItem}>
+            <span className={styles.debugLabel}>💰 Paiement en cours:</span>
+            <span className={isProcessing ? styles.processing : styles.success}>
+              {isProcessing ? '🔄 Oui' : '✅ Non'}
+            </span>
+          </div>
+        </div>
+        
+        <div className={styles.debugInfo}>
+          <strong>🎯 État réel : {sdkReallyLoaded ? 'OPÉRATIONNEL' : 'NON CHARGÉ'}</strong>
+          <p>Le SDK Pi est {sdkReallyLoaded ? 'correctement chargé' : 'absent ou non chargé'}</p>
+        </div>
+
+        {paymentError && (
+          <div className={styles.debugWarning}>
+            ⚠️ <strong>Erreur de paiement:</strong> {paymentError}
+          </div>
+        )}
       </div>
 
       <div className={styles.cartContent}>
@@ -306,11 +386,11 @@ const Cart = () => {
             </div>
 
             <button
-              className={`${styles.checkoutButton} ${piLoading ? styles.disabled : ''}`}
+              className={`${styles.checkoutButton} ${piLoading || isProcessing ? styles.disabled : ''}`}
               onClick={handlePiPayment}
-              disabled={piLoading}
+              disabled={piLoading || isProcessing}
             >
-              {piLoading ? (
+              {piLoading || isProcessing ? (
                 <>
                   <span className={styles.spinner}></span>
                   Traitement en cours...

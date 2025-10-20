@@ -1,41 +1,365 @@
-.table {
-  padding: 5px;
+/* OrderHistory.module.css */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 2rem 2rem 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 2.5rem;
+  color: #2c5530;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* Contrôles */
+.controls {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  border: 1px solid #e9ecef;
+}
+
+.searchBox {
+  position: relative;
+  max-width: 400px;
+  margin-bottom: 1rem;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+}
+
+.searchInput {
   width: 100%;
-  overflow-x: auto;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
 }
-.table table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 1.4rem;
+
+.searchInput:focus {
+  outline: none;
+  border-color: #2c5530;
 }
-.table table thead {
-  border-top: 2px solid var(--light-blue);
-  border-bottom: 2px solid var(--light-blue);
-}
-.table table th {
-  border: 1px solid #eee;
-}
-.table table th, .table table td {
-  vertical-align: top;
-  text-align: left;
-  padding: 8px;
-}
-.table table th.icons > *, .table table td.icons > * {
-  margin-right: 5px;
+
+.clearSearch {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #666;
   cursor: pointer;
+  padding: 0.25rem;
 }
-.table table tr {
-  border-bottom: 1px solid #ccc;
+
+.filterTabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filterTab {
+  padding: 0.5rem 1rem;
+  border: 2px solid #e9ecef;
+  background: white;
+  border-radius: 25px;
   cursor: pointer;
-}
-.table table tr:nth-child(even) {
-  background-color: #eee;
-}
-.table table .pending {
-  color: orangered;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
   font-weight: 500;
 }
-.table table .delivered {
-  color: green;
+
+.filterTab:hover {
+  border-color: #2c5530;
+  color: #2c5530;
+}
+
+.filterTab.active {
+  background: #2c5530;
+  color: white;
+  border-color: #2c5530;
+}
+
+/* Cartes de commande */
+.ordersList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.orderCard {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.orderCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.orderId {
+  font-size: 1.25rem;
+  color: #2c5530;
+  margin: 0;
+}
+
+.orderDate {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.orderStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.statusConfirmed {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.statusPreparing {
+  background: #cce7ff;
+  color: #004085;
+  border: 1px solid #b3d7ff;
+}
+
+.statusShipped {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+.statusDelivered {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.statusIcon {
+  font-size: 0.8rem;
+}
+
+/* Détails de commande */
+.orderDetails {
+  margin-bottom: 1rem;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detailLabel {
+  font-size: 0.9rem;
+  color: #666;
   font-weight: 500;
+}
+
+.txid {
+  background: #f8f9fa;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: #495057;
+}
+
+.amount {
+  color: #2c5530;
+  font-size: 1.1rem;
+}
+
+.itemsCount {
+  color: #495057;
+  font-weight: 500;
+}
+
+/* Info tracking */
+.trackingInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #2c5530;
+}
+
+.trackingIcon {
+  color: #2c5530;
+}
+
+.trackingContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.trackingLabel {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.trackingNumber {
+  color: #2c5530;
+  font-weight: 600;
+}
+
+/* Footer */
+.orderFooter {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.continueLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #2c5530;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.continueLink:hover {
+  background: #1e3a24;
+}
+
+/* États vides */
+.emptyContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 2rem;
+}
+
+.emptyContent {
+  text-align: center;
+  max-width: 400px;
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  color: #dee2e6;
+  margin-bottom: 1rem;
+}
+
+.emptyContent h2 {
+  color: #495057;
+  margin-bottom: 1rem;
+}
+
+.emptyContent p {
+  color: #6c757d;
+  margin-bottom: 2rem;
+}
+
+.continueShopping {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #2c5530;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.continueShopping:hover {
+  background: #1e3a24;
+}
+
+.noResults {
+  text-align: center;
+  padding: 3rem;
+  color: #6c757d;
+}
+
+.noResultsIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #dee2e6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .orderHeader {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .filterTabs {
+    justify-content: center;
+  }
+  
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
 }

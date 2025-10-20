@@ -1,78 +1,137 @@
-/* src/pages/checkout-success/CheckoutSuccess.module.css */
+/* CheckoutSuccess.module.css */
 .successContainer {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 8rem 2rem 2rem 2rem;
+  min-height: 80vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  min-height: 60vh;
-  padding: 2rem;
+  justify-content: center;
 }
 
 .successContent {
-  text-align: center;
-  max-width: 500px;
   background: white;
-  padding: 3rem;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 3rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  border: 1px solid #e9ecef;
+  width: 100%;
 }
 
 .successIcon {
   font-size: 4rem;
-  color: #10b981;
+  color: #28a745;
+  margin-bottom: 1.5rem;
+}
+
+.successContent h1 {
+  color: #2c5530;
   margin-bottom: 1rem;
+  font-size: 2rem;
 }
 
 .successMessage {
+  color: #666;
   font-size: 1.1rem;
-  color: #6b7280;
   margin-bottom: 2rem;
+  line-height: 1.6;
 }
 
 .orderDetails {
-  background: #f9fafb;
+  background: #f8f9fa;
   padding: 1.5rem;
   border-radius: 8px;
   margin-bottom: 2rem;
   text-align: left;
+  border: 1px solid #e9ecef;
+}
+
+.orderDetails h3 {
+  color: #2c5530;
+  margin-bottom: 1rem;
+  text-align: center;
 }
 
 .detailRow {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid #e5e7eb;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #dee2e6;
 }
 
 .detailRow:last-child {
   border-bottom: none;
 }
 
+.detailRow span:first-child {
+  color: #666;
+  font-weight: 500;
+}
+
+.txid {
+  background: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: #495057;
+  border: 1px solid #dee2e6;
+}
+
 .successActions {
   display: flex;
   gap: 1rem;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
-.continueShopping, .view-orders {
+.continueShopping, .viewOrders {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  border-radius: 5px;
   text-decoration: none;
-  font-weight: 500;
-  transition: all 0.3s;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .continueShopping {
-  background: #3b82f6;
+  background: #2c5530;
   color: white;
+}
+
+.continueShopping:hover {
+  background: #1e3a24;
 }
 
 .viewOrders {
-  background: #6b7280;
+  background: #6c757d;
   color: white;
 }
 
-.continueShopping:hover, .view-orders:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+.viewOrders:hover {
+  background: #545b62;
+}
+
+@media (max-width: 768px) {
+  /* .successContainer {
+    padding: 1rem;
+  } */
+  
+  .successContent {
+    padding: 2rem 1rem;
+  }
+  
+  .successActions {
+    flex-direction: column;
+  }
+  
+  .detailRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
 }
