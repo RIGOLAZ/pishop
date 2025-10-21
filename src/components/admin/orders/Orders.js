@@ -12,6 +12,14 @@ import Loader from "../../loader/Loader";
 import styles from "./Orders.module.css";
 
 const Orders = () => {
+  const formatDateTime = (iso) => {
+  if (!iso) return { date: '??', time: '??' };
+  const d = new Date(iso);
+  return {
+    date: d.toLocaleDateString('fr-FR'),
+    time: d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+  };
+};
   const { data, isLoading } = useFetchCollection("orders");
   const orders = useSelector(selectOrderHistory);
 
@@ -51,39 +59,24 @@ const Orders = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {orders.map((order, index) => {
-                    const {
-                      id,
-                      orderDate,
-                      orderTime,
-                      orderAmount,
-                      orderStatus,
-                    } = order;
-                    return (
-                      <tr key={id} onClick={() => handleClick(id)}>
-                        <td>{index + 1}</td>
-                        <td>
-                          {orderDate} at {orderTime}
-                        </td>
-                        <td>{id}</td>
-                        <td>
-                          {currency}
-                          {orderAmount}
-                        </td>
-                        <td>
-                          <p
-                            className={
-                              orderStatus !== "Delivered"
-                                ? `${styles.pending}`
-                                : `${styles.delivered}`
-                            }
-                          >
-                            {orderStatus}
-                          </p>
-                        </td>
-                      </tr>
-                    );
-                  })}
+                  {orders.map((order, index) => (
+                  <tr key={order.id} onClick={() => handleClick(order.id)}>
+                    <td>{index + 1}</td>
+                    <td>
+                      {(() => {
+                        const { date, time } = formatDateTime(order.createdAt);
+                        return `${date} à ${time}`;
+                      })()}
+                    </td>
+                    <td>{order.id}</td>
+                    <td>{currency}{order.orderAmount?.toFixed(5) || '0.00000'}</td>
+                    <td>
+                      <p className={order.orderStatus !== "Delivered" ? styles.pending : styles.delivered}>
+                        {order.orderStatus}
+                      </p>
+                    </td>
+                  </tr>
+                ))}
                 </tbody>
               </table>
             )}

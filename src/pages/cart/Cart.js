@@ -177,6 +177,39 @@ const Cart = () => {
       onReadyForServerCompletion: async (paymentId, txid) => {
   console.log('✅ Paiement complété - paymentId:', paymentId, 'txid:', txid);
   await onReadyForServerCompletion(paymentId, txid);
+
+  // 🔥 Enregistrement dans Firestore (ADMIN)
+  const orderForAdmin = {
+  orderId,
+  userId: piUser?.uid || "anon",
+  userEmail: piUser?.username || "anon",
+  cartItems: cartItems.map((i) => ({
+    id: i.id,
+    name: i.name,
+    price: i.price,
+    cartQuantity: i.cartQuantity,
+    imageURL: i.imageURL,
+  })),
+  orderAmount: cartTotalAmount, // ✅
+  orderStatus: "completed", // ✅
+  paymentMethod: "pi_network",
+  txid,
+  shippingAddress: {
+    line1: "Hotel de l'air-Bonapriso",
+    city: "Douala",
+    postalCode: "3578",
+    country: "Cameroon",
+  },
+  createdAt: new Date().toISOString(),
+};
+
+await axios.post(`${FUNCTIONS_URL}/createOrder`, orderForAdmin);
+
+// Puis localStorage + redirection
+saveOrder(orderForAdmin);
+dispatch(CLEAR_CART());
+dispatch(INCREMENT_ORDER_STATS({ amount: cartTotalAmount }));
+navigate(`/checkout-success?order=${orderId}&amount=${cartTotalAmount}&txid=${txid}`);
   
   // Sauvegarde de la commande
   saveOrder({
@@ -188,7 +221,12 @@ const Cart = () => {
     paymentMethod: "pi_network",
     createdAt: new Date().toISOString(),
     txid,
-    paymentId
+    shippingAddress: {
+      line1: "Hotel de l'air-Bonapriso",
+      city: "Douala",
+      postalCode: "3578",
+      country: "Cameroon",
+    },
   });
 
   // Nettoyage et redirection AVEC le montant

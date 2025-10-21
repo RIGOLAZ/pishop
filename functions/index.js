@@ -145,3 +145,23 @@ export const onCancel = onRequest(async (req, res) => {
     res.status(500).json({error:e.message});
   }
 });
+
+/* 4.5  /orders  ← création d'une commande */
+export const createOrder = onRequest(async (req, res) => {
+  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.set("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") return res.status(204).send("");
+
+  try {
+    const order = req.body;
+    const ref = await getFirestore().collection("orders").add({
+      ...order,
+      createdAt: new Date().toISOString(),
+    });
+    res.json({ success: true, id: ref.id });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
