@@ -6,7 +6,7 @@ import { selectEmail } from "../../redux/slice/authSlice";
 const AdminOnlyRoute = ({ children }) => {
   const userEmail = useSelector(selectEmail);
 
-  if (userEmail === "etralishop@gmail.com" || userEmail === "rigolaz@gmail.com") {
+  if (userEmail === "etralishop@gmail.com" || userEmail === "rigolaz@gmail.com"|| userEmail === "rigolaz@live.com"|| userEmail === "rigobert.ekwa@etralis.com") {
     return children;
   }
   return (

@@ -88,7 +88,7 @@ const OrderHistory = () => {
       <div className={styles.header}>
         <h1 className={styles.title}>
           <FaShoppingBag />
-          Mes Commandes
+          My Orders
         </h1>
         <p className={styles.subtitle}>
           Suivez l'état de vos commandes

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import useFetchDocument from "../../customHooks/useFetchDocument";
-import spinnerImg from "../../assets/spinner.jpg";
+// import spinnerImg from "../../assets/spinner.jpg";
+import EtralisSpinner from "../../components/EtralisSpinner";
 import styles from "./OrderDetails.module.css";
 const OrderDetails = () => {
   const [order, setOrder] = useState(null);
@@ -21,7 +22,7 @@ const OrderDetails = () => {
         </div>
         <br />
         {order === null ? (
-          <img src={spinnerImg} alt="Loading..." style={{ width: "50px" }} />
+          <EtralisSpinner variant="bounce" />
         ) : (
           <>
             <p>

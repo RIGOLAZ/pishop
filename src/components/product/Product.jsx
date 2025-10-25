@@ -44,7 +44,6 @@ const Product = () => {
         </aside>
         <div className={styles.content}>
           {isLoading ? (
-            
             <div className="--center-all --load">
             <hr />
             <hr />

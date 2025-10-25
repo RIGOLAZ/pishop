@@ -528,11 +528,7 @@ a:hover {
   width: 200px;
   position: absolute;
 }
-/* .shape:first-child{
-  background: url('./pages/auth/Stamp-ETRALIS.png') no-repeat;
-  left: 50%;
-  top: 80px;
-} */
+
 .notFound {
   font-family: "Fira Sans", sans-serif;
   color:#f5f6fa;
@@ -638,7 +634,7 @@ a:hover {
   animation: spin 2s ease infinite
 }
 .--load :first-child {
-  background: #19A68C;
+  background: var(--color-purple);
   animation-delay: -1.5s
 }
 .--load :nth-child(2) {
@@ -646,7 +642,7 @@ a:hover {
   animation-delay: -1s
 }
 .--load :nth-child(3) {
-  background: #FDA543;
+  background: var( --color-primary);
   animation-delay: -0.5s
 }
 .--load :last-child {

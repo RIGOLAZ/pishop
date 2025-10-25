@@ -3,7 +3,8 @@
 import styles from "./ProductDetails.module.css"
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import spinnerImg from "../../../assets/spinner.jpg";
+// import spinnerImg from "../../../assets/spinner.jpg";
+import EtralisSpinner from "../../EtralisSpinner";
 import { useDispatch, useSelector } from "react-redux";
 import {
   ADD_TO_CART,
@@ -52,7 +53,8 @@ const ProductDetails = () => {
           <Link to="/#products">&larr; Back To Products</Link>
         </div>
         {product === null ? (
-          <img src={spinnerImg} alt="Loading" style={{ width: "50px" }} />
+          // <img src={spinnerImg} alt="Loading" style={{ width: "50px" }} />
+          <EtralisSpinner variant="bounce" />
         ) : (
           <>
             <div className={styles.details}>

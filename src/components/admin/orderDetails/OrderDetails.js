@@ -38,8 +38,8 @@ const OrderDetails = () => {
 
   return (
     <section className={`container ${styles.table}`}>
-      <h2>Détails de la commande</h2>
-      <Link to="/order-history">&larr; Retour à mes commandes</Link>
+      <h2>Order Details</h2>
+      <Link to="/admin/orders">&larr; Back to Orders</Link>
       <br />
       <br />
 
@@ -48,9 +48,9 @@ const OrderDetails = () => {
       <p><b>Statut :</b> {order.orderStatus || 'Inconnu'}</p>
       <p><b>TxID :</b> {order.txid || 'Non disponible'}</p>
       <p><b>Date :</b> {formatDate(order.createdAt)}</p>
-
+      <br />
       <div className={styles.section}>
-        <h3>Adresse de livraison</h3>
+        <h3>Delivery address</h3>
         <p>{address.line1 || 'Non renseignée'}</p>
         {address.line2 && <p>{address.line2}</p>}
         <p>{address.city || ''} {address.postalCode || ''}</p>

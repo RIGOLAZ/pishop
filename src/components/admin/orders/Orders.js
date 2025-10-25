@@ -37,7 +37,7 @@ const Orders = () => {
   return (
     <>
       <div className={styles.order}>
-        <h2>Your Order History</h2>
+        <h2>Order History</h2>
         <p>
           Open an order to <b>Change order status</b>
         </p>
