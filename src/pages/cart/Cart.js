@@ -38,14 +38,18 @@ import { Link } from "react-router-dom";
 /* ---------------------------------------------------------
    1.  CONFIG AXIOS
 -----------------------------------------------------------*/
-const FUNCTIONS_URL = "https://us-central1-ecomm-f0ae6.cloudfunctions.net";
+// Cart.js  (haut du fichier)
+const FUNCTIONS_URL = process.env.REACT_APP_FUNCTIONS_URL ||
+                      'https://us-central1-ecomm-f0ae6.cloudfunctions.net';
 const ax = axios.create({ timeout: 20000 });
 
-/* ---------------------------------------------------------
-   2.  CALLBACKS PI (noms officiels)
------------------------------------------------------------*/
-const onReadyForServerApproval = (paymentId) =>
-  ax.post(`${FUNCTIONS_URL}/onReadyForServerApproval`, { paymentId });
+const onReadyForServerApproval = async (paymentId) => {
+  await axios.post(
+    `${FUNCTIONS_URL}/onReadyForServerApproval`,
+    { paymentId },
+    { headers: { 'Content-Type': 'application/json' } }
+  );
+};
 
 const onReadyForServerCompletion = (paymentId, txid) =>
   ax.post(`${FUNCTIONS_URL}/onReadyForServerCompletion`, { paymentId, txid });
@@ -199,7 +203,7 @@ const Cart = () => {
   // 🔥 Enregistrement dans Firestore (ADMIN)
   const orderForAdmin = {
   orderId,
-  userId: piUser?.uid || "anon",
+  userId: "user_" + (piUser?.uid || "anon"),
   userEmail: piUser?.username || "anon",
   cartItems: cartItems.map((i) => ({
     id: i.id,

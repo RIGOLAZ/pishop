@@ -1,90 +1,176 @@
-import React, { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import useFetchCollection from "../../../customHooks/useFetchCollection";
-import { currency } from "../../../pages";
+// src/components/admin/orders/Orders.jsx
+import { useState, useMemo } from 'react';
+import useFetchCollection from '../../../../src/customHooks/useFetchCollection';
+import styles from './Orders.module.css';
+import { FaBox } from 'react-icons/fa';
+import axios from 'axios';
 
-import {
-  selectOrderHistory,
-  STORE_ORDERS,
-} from "../../../redux/slice/orderSlice";
-import Loader from "../../loader/Loader";
-import styles from "./Orders.module.css";
+/* ---------- CONFIG ---------- */
+const FUNCTIONS_URL = process.env.REACT_APP_FUNCTIONS_URL ||
+                      'https://us-central1-ecomm-f0ae6.cloudfunctions.net';
 
-const Orders = () => {
-  const formatDateTime = (iso) => {
-  if (!iso) return { date: '??', time: '??' };
-  const d = new Date(iso);
-  return {
-    date: d.toLocaleDateString('fr-FR'),
-    time: d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
-  };
+const STATUS_FLOW   = ['confirmed','preparing','shipped','delivered'];
+const STATUS_LABELS = {
+  confirmed:  'Confirmée',
+  preparing:  'En préparation',
+  shipped:    'Expédiée',
+  delivered:  'Livrée',
 };
-  const { data, isLoading } = useFetchCollection("orders");
-  const orders = useSelector(selectOrderHistory);
+const STATUS_ICONS  = {
+  confirmed:  '⏳',
+  preparing:  '📦',
+  shipped:    '🚚',
+  delivered:  '✅',
+};
+const STATUS_COLORS = {
+  confirmed:  { bg: '#FFF3CD', text: '#856404' },
+  preparing:  { bg: '#CCE5FF', text: '#004085' },
+  shipped:    { bg: '#D1ECF1', text: '#0C5460' },
+  delivered:  { bg: '#D4EDDA', text: '#155724' },
+};
 
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
+/* ---------- COMPOSANT ---------- */
+export default function Orders() {
+  const { data: rawOrders, isLoading } = useFetchCollection('orders');
+  const [sortKey, setSortKey] = useState('createdAt');
+  const [sortDir, setSortDir] = useState('desc');
+  const [filterStatus, setFilterStatus] = useState('all');
 
-  useEffect(() => {
-    dispatch(STORE_ORDERS(data));
-  }, [dispatch, data]);
+  /* ---------- données filtrées / triées ---------- */
+  const orders = useMemo(() => {
+    let list = (rawOrders || []).filter((o) => o.orderId);
+    if (filterStatus !== 'all') list = list.filter((o) => o.orderStatus === filterStatus);
+    list.sort((a, b) => {
+      const v1 = a[sortKey] ?? '';
+      const v2 = b[sortKey] ?? '';
+      return sortDir === 'asc' ? (v1 > v2 ? 1 : -1) : (v1 < v2 ? 1 : -1);
+    });
+    return list;
+  }, [rawOrders, filterStatus, sortKey, sortDir]);
 
-  const handleClick = (id) => {
-    navigate(`/admin/order-details/${id}`);
+  /* ---------- KPI ---------- */
+  const stats = useMemo(() => {
+    const total = orders.length;
+    const delivered = orders.filter((o) => o.orderStatus === 'delivered').length;
+    const processing = total - delivered;
+    const amount = orders.reduce((a, o) => a + (Number(o.orderAmount) || 0), 0);
+    return { total, delivered, processing, amount };
+  }, [orders]);
+
+  /* ---------- changement d’étape ---------- */
+  const handleStatusChange = async (order, newStatus) => {
+    if (STATUS_FLOW.indexOf(newStatus) < STATUS_FLOW.indexOf(order.orderStatus)) return;
+    try {
+      await axios.post(`${FUNCTIONS_URL}/updateOrderStatus`, {
+        orderId: order.orderId,
+        newStatus,
+      });
+      alert(`Statut mis à jour : ${STATUS_LABELS[newStatus]}`);
+    } catch {
+      alert('Erreur serveur');
+    }
   };
+
+  /* ---------- rendu ---------- */
+  if (isLoading) return <p className={styles.loading}>Chargement…</p>;
 
   return (
-    <>
-      <div className={styles.order}>
-        <h2>Order History</h2>
-        <p>
-          Open an order to <b>Change order status</b>
-        </p>
-        <br />
-        <>
-          {isLoading && <Loader />}
-          <div className={styles.table}>
-            {orders.length === 0 ? (
-              <p>No order found</p>
-            ) : (
-              <table>
-                <thead>
-                  <tr>
-                    <th>s/n</th>
-                    <th>Date</th>
-                    <th>Order ID</th>
-                    <th>Order Amount</th>
-                    <th>Order Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {orders.map((order, index) => (
-                  <tr key={order.id} onClick={() => handleClick(order.id)}>
-                    <td>{index + 1}</td>
-                    <td>
-                      {(() => {
-                        const { date, time } = formatDateTime(order.createdAt);
-                        return `${date} à ${time}`;
-                      })()}
-                    </td>
-                    <td>{order.id}</td>
-                    <td>{currency}{order.orderAmount?.toFixed(5) || '0.00000'}</td>
-                    <td>
-                      <p className={order.orderStatus !== "Delivered" ? styles.pending : styles.delivered}>
-                        {order.orderStatus}
-                      </p>
-                    </td>
-                  </tr>
-                ))}
-                </tbody>
-              </table>
-            )}
-          </div>
-        </>
-      </div>
-    </>
-  );
-};
+    <div className={styles.container}>
+      <div className={styles.topBar}>
+         <h1><FaBox /> Gestion des commandes</h1>
+        <p>{stats.total} commande(s)</p>
+        <div className={styles.chips}>
+          <button
+            className={`${styles.chip} ${filterStatus === 'all' ? styles.active : ''}`}
+            onClick={() => setFilterStatus('all')}
+          >
+            Toutes
+          </button>
+          {STATUS_FLOW.map((s) => (
+            <button
+              key={s}
+              className={`${styles.chip} ${filterStatus === s ? styles.active : ''}`}
+              onClick={() => setFilterStatus(s)}
+            >
+              {STATUS_LABELS[s]}
+            </button>
+          ))}
+        </div>
 
-export default Orders;
+        <div className={styles.kpis}>
+          <div className={styles.kpi} style={{ '--color': '#f46624' }}>
+            <span className={styles.kpiVal}>{stats.processing}</span>
+            <span className={styles.kpiLbl}>En cours</span>
+          </div>
+          <div className={styles.kpi} style={{ '--color': '#27ae60' }}>
+            <span className={styles.kpiVal}>{stats.delivered}</span>
+            <span className={styles.kpiLbl}>Livrées</span>
+          </div>
+          <div className={styles.kpi} style={{ '--color': '#004085' }}>
+            <span className={styles.kpiVal}>{stats.amount.toFixed(2)} π</span>
+            <span className={styles.kpiLbl}>CA</span>
+          </div>
+        </div>
+      </div>
+
+      <div className={styles.content}>
+        <section className={styles.tableWrapper}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th onClick={() => { setSortKey('orderId'); setSortDir((d) => (d === 'asc' ? 'desc' : 'asc')); }}>
+                  Commande {sortKey === 'orderId' && (sortDir === 'asc' ? '▲' : '▼')}
+                </th>
+                <th>Client</th>
+                <th onClick={() => { setSortKey('orderAmount'); setSortDir((d) => (d === 'asc' ? 'desc' : 'asc')); }}>
+                  Montant {sortKey === 'orderAmount' && (sortDir === 'asc' ? '▲' : '▼')}
+                </th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.map((o) => (
+                <tr key={o.orderId}>
+                  <td>
+                    <div className={styles.cellId}>#{o.orderId}</div>
+                    <div className={styles.cellDate}>{new Date(o.createdAt).toLocaleDateString('fr-FR')}</div>
+                  </td>
+                  <td>{o.userEmail || 'anon'}</td>
+                  <td>{Number(o.orderAmount || 0).toFixed(5)} π</td>
+                  <td>
+                    <span className={styles.statusBadge} style={STATUS_COLORS[o.orderStatus]}>
+                      {STATUS_LABELS[o.orderStatus]}
+                    </span>
+                  </td>
+                  <td>
+                    <div className={styles.stepButtons}>
+                      {STATUS_FLOW.map((st) => (
+                        <button
+                          key={st}
+                          className={`${styles.stepBtn} ${o.orderStatus === st ? styles.active : ''}`}
+                          onClick={() => handleStatusChange(o, st)}
+                          disabled={STATUS_FLOW.indexOf(st) < STATUS_FLOW.indexOf(o.orderStatus)}
+                          title={STATUS_LABELS[st]}
+                        >
+                          {STATUS_ICONS[st]}
+                        </button>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {!orders.length && (
+            <div className={styles.empty}>
+              <FaBox className={styles.emptyIcon} />
+              <p>Aucune commande pour ce filtre</p>
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}

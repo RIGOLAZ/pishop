@@ -1,224 +1,114 @@
-// src/pages/order-history/OrderHistory.js
-import React, { useState, useEffect } from 'react';
+import { useMemo } from 'react';
+import useFetchCollection from '../../../src/customHooks/useFetchCollection';
+import { usePiAuth } from '../../hooks/usePiAuth';
+import styles from './OrderHistory.module.css';
+import { FaBox, FaEye } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { 
-  FaShoppingBag, 
-  FaClock, 
-  FaCheck, 
-  FaShippingFast, 
-  FaBox,
-  FaSearch,
-  FaFilter,
-  FaTimes,
-  FaEye
-} from 'react-icons/fa';
-import styles from "./OrderHistory.module.css";
 
-const OrderHistory = () => {
-  const [orders, setOrders] = useState([]);
-  const [filter, setFilter] = useState('all');
-  const [searchTerm, setSearchTerm] = useState('');
-
-  useEffect(() => {
-    loadOrders();
-  }, []);
-
-  const loadOrders = () => {
-    const savedOrders = JSON.parse(localStorage.getItem('user_orders') || '[]');
-    setOrders(savedOrders);
+const STATUS_FLOW   = ['confirmed','preparing','shipped','delivered'];
+const STATUS_ICONS  = { confirmed:'⏳', preparing:'📦', shipped:'🚚', delivered:'✅' };
+const STATUS_LABELS = { confirmed:'Confirmée', preparing:'En préparation', shipped:'Expédiée', delivered:'Livrée' };
+// ❗️Ajoutez ce bloc
+const STATUS_COLORS = {
+  confirmed:  { bg: '#FFF3CD', text: '#856404' },
+  preparing:  { bg: '#CCE5FF', text: '#004085' },
+  shipped:    { bg: '#D1ECF1', text: '#0C5460' },
+  delivered:  { bg: '#D4EDDA', text: '#155724' },
   };
+export default function OrderHistory() {
+  const { piUser } = usePiAuth();
+  const userId = piUser?.uid ? `user_${piUser.uid}` : 'anon';
+  const { data: rawOrders, isLoading } = useFetchCollection('orders');
 
-  const getStatusIcon = (status) => {
-    switch (status) {
-      case 'confirmed': return <FaClock className={styles.statusIcon} />;
-      case 'preparing': return <FaBox className={styles.statusIcon} />;
-      case 'shipped': return <FaShippingFast className={styles.statusIcon} />;
-      case 'delivered': return <FaCheck className={styles.statusIcon} />;
-      default: return <FaClock className={styles.statusIcon} />;
-    }
-  };
+  const orders = useMemo(() => {
+    if (!Array.isArray(rawOrders)) return [];
+    return rawOrders
+      .map((o) => ({
+        ...o,
+        userId:      String(o.userId || 'anon').trim(),
+        orderAmount: Number(o.orderAmount || 0),
+        cartItems:   Array.isArray(o.cartItems)   ? o.cartItems   : [],
+        createdAt:   o.createdAt ?? new Date().toISOString(),
+        orderStatus: o.orderStatus ?? 'confirmed',
+        txid:        o.txid ?? '',
+      }))
+      .filter((o) => o.userId === userId);
+  }, [rawOrders, userId]);
 
-  const getStatusText = (status) => {
-    switch (status) {
-      case 'confirmed': return 'Confirmée';
-      case 'preparing': return 'En préparation';
-      case 'shipped': return 'Expédiée';
-      case 'delivered': return 'Livrée';
-      default: return 'Confirmée';
-    }
-  };
+  const stepClass = (step, current) =>
+    STATUS_FLOW.indexOf(step) <= STATUS_FLOW.indexOf(current) ? styles.active : '';
 
-  const getStatusClass = (status) => {
-    switch (status) {
-      case 'confirmed': return styles.statusConfirmed;
-      case 'preparing': return styles.statusPreparing;
-      case 'shipped': return styles.statusShipped;
-      case 'delivered': return styles.statusDelivered;
-      default: return styles.statusConfirmed;
-    }
-  };
-
-  const filteredOrders = orders.filter(order => {
-    const matchesFilter = filter === 'all' || order.status === filter;
-    const matchesSearch = order.orderId.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         order.txid.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesFilter && matchesSearch;
-  });
-
-  if (orders.length === 0) {
-    return (
-      <div className={styles.emptyContainer}>
-        <div className={styles.emptyContent}>
-          <div className={styles.emptyIcon}>
-            <FaShoppingBag />
-          </div>
-          <h2>Votre historique est vide</h2>
-          <p>Vous n'avez pas encore passé de commande.</p>
-          <Link to="/" className={styles.continueShopping}>
-            <FaShoppingBag />
-            Découvrir nos produits
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (isLoading) return <p className={styles.loading}>Chargement…</p>;
 
   return (
     <div className={styles.container}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>
-          <FaShoppingBag />
-          My Orders
-        </h1>
-        <p className={styles.subtitle}>
-          Suivez l'état de vos commandes
-        </p>
-      </div>
+      <h1><FaBox /> Mes commandes</h1>
+      <p className={styles.itemsCount}>{orders.length} commande(s)</p>
+      <div className={styles.content}>       <section className={styles.list}>
+          {orders.map((o) => (
+            <article key={o.orderId} className={styles.orderCard}>
+              <div className={styles.left}>
+                <img src={o.cartItems[0]?.imageURL} alt={o.cartItems[0]?.name} />
+                <div className={styles.info}>
+                  <h3>#{o.orderId}</h3>
+                  <p>{new Date(o.createdAt).toLocaleDateString('fr-FR')}</p>
+                  <p>{Number(o.orderAmount).toFixed(5)} π</p>
+                </div>
+              </div>
 
-      {/* Filtres et recherche */}
-      <div className={styles.controls}>
-        <div className={styles.searchBox}>
-          <FaSearch className={styles.searchIcon} />
-          <input
-            type="text"
-            placeholder="Rechercher une commande..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className={styles.searchInput}
-          />
-          {searchTerm && (
-            <button 
-              className={styles.clearSearch}
-              onClick={() => setSearchTerm('')}
-            >
-              <FaTimes />
-            </button>
-          )}
-        </div>
-        
-        <div className={styles.filterTabs}>
-          <button 
-            className={`${styles.filterTab} ${filter === 'all' ? styles.active : ''}`}
-            onClick={() => setFilter('all')}
-          >
-            Toutes ({orders.length})
-          </button>
-          <button 
-            className={`${styles.filterTab} ${filter === 'confirmed' ? styles.active : ''}`}
-            onClick={() => setFilter('confirmed')}
-          >
-            Confirmées
-          </button>
-          <button 
-            className={`${styles.filterTab} ${filter === 'preparing' ? styles.active : ''}`}
-            onClick={() => setFilter('preparing')}
-          >
-            En préparation
-          </button>
-          <button 
-            className={`${styles.filterTab} ${filter === 'shipped' ? styles.active : ''}`}
-            onClick={() => setFilter('shipped')}
-          >
-            Expédiées
-          </button>
-          <button 
-            className={`${styles.filterTab} ${filter === 'delivered' ? styles.active : ''}`}
-            onClick={() => setFilter('delivered')}
-          >
-            Livrées
-          </button>
-        </div>
-      </div>
+              <div className={styles.middle}>
+                <div className={styles.stepBar}>
+                  {STATUS_FLOW.map((s) => (
+                    <div
+                      key={s}
+                      className={`${styles.step} ${stepClass(s, o.orderStatus)}`}
+                      title={STATUS_LABELS[s]}
+                      >
+                      {STATUS_ICONS[s]}
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-      {/* Liste des commandes */}
-      <div className={styles.ordersList}>
-        {filteredOrders.map((order) => (
-          <div key={order.orderId} className={styles.orderCard}>
-            <div className={styles.orderHeader}>
-              <div className={styles.orderInfo}>
-                <h3 className={styles.orderId}>Commande #{order.orderId}</h3>
-                <span className={styles.orderDate}>
-                  {new Date(order.date).toLocaleDateString('fr-FR', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                  })}
+              <div className={styles.right}>
+                <Link to={`/order-details/${o.id}`} className={styles.detailLink}>
+                  <FaEye /> Voir détails
+                </Link>
+                <span className={styles.statusBadge} style={{ background: STATUS_COLORS[o.orderStatus]?.bg, color: STATUS_COLORS[o.orderStatus]?.text }}>
+                  {STATUS_LABELS[o.orderStatus]}
                 </span>
               </div>
-              <div className={`${styles.orderStatus} ${getStatusClass(order.status)}`}>
-                {getStatusIcon(order.status)}
-                <span>{getStatusText(order.status)}</span>
+            </article>
+          ))}
+
+          {!orders.length && (
+            <div className={styles.empty}>
+              <FaBox className={styles.emptyIcon} />
+              <h2>Votre historique est vide</h2>
+              <Link to="/">Découvrir les produits</Link>
+            </div>
+          )}
+        </section>
+
+        <aside className={styles.summary}>
+          <div className={styles.summaryCard}>
+            <h2>Résumé</h2>
+            <div className={styles.summaryDetails}>
+              <div className={styles.summaryRow}>
+                <span>Total commandes</span>
+                <span>{orders.length}</span>
+              </div>
+              <div className={styles.summaryRow}>
+                <span>Montant total</span>
+                <span>{orders.reduce((a, o) => a + o.orderAmount, 0).toFixed(5)} π</span>
               </div>
             </div>
-
-            <div className={styles.orderDetails}>
-              <div className={styles.detailGrid}>
-                <div className={styles.detailItem}>
-                  <span className={styles.detailLabel}>Transaction:</span>
-                  <code className={styles.txid}>{order.txid}</code>
-                </div>
-                <div className={styles.detailItem}>
-                  <span className={styles.detailLabel}>Montant:</span>
-                  <strong className={styles.amount}>{parseFloat(order.amount).toFixed(5)} π</strong>
-                </div>
-                <div className={styles.detailItem}>
-                  <span className={styles.detailLabel}>Articles:</span>
-                  <span className={styles.itemsCount}>{order.items?.length || 0} article(s)</span>
-                </div>
-              </div>
-            </div>
-
-            {order.trackingNumber && (
-              <div className={styles.trackingInfo}>
-                <FaEye className={styles.trackingIcon} />
-                <div className={styles.trackingContent}>
-                  <span className={styles.trackingLabel}>Numéro de suivi:</span>
-                  <strong className={styles.trackingNumber}>{order.trackingNumber}</strong>
-                </div>
-              </div>
-            )}
-
-            <div className={styles.orderFooter}>
-              <Link to="/" className={styles.continueLink}>
-                <FaShoppingBag />
-                Nouvel achat
-              </Link>
-            </div>
+            <Link to="/" className={styles.continueLink}>
+              Continuer mes achats
+            </Link>
           </div>
-        ))}
+        </aside>
       </div>
-
-      {filteredOrders.length === 0 && (
-        <div className={styles.noResults}>
-          <FaSearch className={styles.noResultsIcon} />
-          <h3>Aucune commande trouvée</h3>
-          <p>Aucune commande ne correspond à votre recherche.</p>
-        </div>
-      )}
     </div>
   );
-};
-
-export default OrderHistory;
+}
