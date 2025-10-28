@@ -2,7 +2,7 @@
 import { useState, useMemo } from 'react';
 import useFetchCollection from '../../../../src/customHooks/useFetchCollection';
 import styles from './Orders.module.css';
-import { FaBox } from 'react-icons/fa';
+import { FaBox, FaSearch } from 'react-icons/fa';
 import axios from 'axios';
 
 /* ---------- CONFIG ---------- */
@@ -32,6 +32,7 @@ const STATUS_COLORS = {
 /* ---------- COMPOSANT ---------- */
 export default function Orders() {
   const { data: rawOrders, isLoading } = useFetchCollection('orders');
+  const [search, setSearch] = useState('');
   const [sortKey, setSortKey] = useState('createdAt');
   const [sortDir, setSortDir] = useState('desc');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -39,6 +40,17 @@ export default function Orders() {
   /* ---------- données filtrées / triées ---------- */
   const orders = useMemo(() => {
     let list = (rawOrders || []).filter((o) => o.orderId);
+    /*1. Barre de recherche */
+     /* 1. barre de recherche */
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      list = list.filter(
+        (o) =>
+          o.orderId.toLowerCase().includes(q) ||
+          (o.userEmail || '').toLowerCase().includes(q) ||
+          (o.cartItems || []).some((i) => i.name?.toLowerCase().includes(q))
+      );
+    }
     if (filterStatus !== 'all') list = list.filter((o) => o.orderStatus === filterStatus);
     list.sort((a, b) => {
       const v1 = a[sortKey] ?? '';
@@ -46,7 +58,7 @@ export default function Orders() {
       return sortDir === 'asc' ? (v1 > v2 ? 1 : -1) : (v1 < v2 ? 1 : -1);
     });
     return list;
-  }, [rawOrders, filterStatus, sortKey, sortDir]);
+  }, [rawOrders, search, filterStatus, sortKey, sortDir]);
 
   /* ---------- KPI ---------- */
   const stats = useMemo(() => {
@@ -79,6 +91,17 @@ export default function Orders() {
       <div className={styles.topBar}>
          <h1><FaBox /> Gestion des commandes</h1>
         <p>{stats.total} commande(s)</p>
+        <div className={styles.searchBox}>
+          <FaSearch className={styles.searchIcon} />
+          {/* BARRE DE RECHERCHE */}
+          <input
+            type="text"
+            placeholder="Rechercher une commande..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className={styles.searchInput}
+          />
+        </div>
         <div className={styles.chips}>
           <button
             className={`${styles.chip} ${filterStatus === 'all' ? styles.active : ''}`}
