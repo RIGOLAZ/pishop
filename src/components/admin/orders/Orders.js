@@ -6,8 +6,8 @@ import { FaBox, FaSearch } from 'react-icons/fa';
 import axios from 'axios';
 
 /* ---------- CONFIG ---------- */
-const FUNCTIONS_URL = process.env.REACT_APP_FUNCTIONS_URL ||
-                      'https://us-central1-ecomm-f0ae6.cloudfunctions.net';
+const FUNCTIONS_URL = (process.env.REACT_APP_FUNCTIONS_URL ||
+                      'https://us-central1-ecomm-f0ae6.cloudfunctions.net').trim();
 
 const STATUS_FLOW   = ['confirmed','preparing','shipped','delivered'];
 const STATUS_LABELS = {
@@ -78,9 +78,10 @@ export default function Orders() {
         newStatus,
       });
       alert(`Statut mis à jour : ${STATUS_LABELS[newStatus]}`);
-    } catch {
-      alert('Erreur serveur');
-    }
+    } catch (err) {
+  console.error(err.response?.data || err.message);
+  alert('Erreur serveur');
+}
   };
 
   /* ---------- rendu ---------- */

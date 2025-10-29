@@ -1,0 +1,375 @@
+[debug] [2025-10-28T18:02:59.906Z] ----------------------------------------------------------------------
+[debug] [2025-10-28T18:02:59.931Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only functions:createOrder
+[debug] [2025-10-28T18:02:59.931Z] CLI Version:   14.22.0
+[debug] [2025-10-28T18:02:59.932Z] Platform:      win32
+[debug] [2025-10-28T18:02:59.932Z] Node Version:  v20.18.0
+[debug] [2025-10-28T18:02:59.932Z] Time:          Tue Oct 28 2025 19:02:59 GMT+0100 (UTC+01:00)
+[debug] [2025-10-28T18:02:59.933Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-10-28T18:03:00.809Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"headers"}
+[debug] [2025-10-28T18:03:00.823Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-10-28T18:03:00.823Z] > authorizing via signed-in user (rigolaz@gmail.com)
+[debug] [2025-10-28T18:03:00.824Z] [iam] checking project ecomm-f0ae6 for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[debug] [2025-10-28T18:03:00.826Z] Checked if tokens are valid: false, expires at: 1761665470777
+[debug] [2025-10-28T18:03:00.827Z] Checked if tokens are valid: false, expires at: 1761665470777
+[debug] [2025-10-28T18:03:00.827Z] > refreshing access token with scopes: []
+[debug] [2025-10-28T18:03:00.834Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-10-28T18:03:00.835Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-10-28T18:03:05.034Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2025-10-28T18:03:05.034Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-10-28T18:03:05.062Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions [none]
+[debug] [2025-10-28T18:03:05.062Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions x-goog-quota-user=projects/ecomm-f0ae6
+[debug] [2025-10-28T18:03:05.062Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-10-28T18:03:08.215Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions 200
+[debug] [2025-10-28T18:03:08.216Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-10-28T18:03:08.216Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:08.217Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:08.217Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2025-10-28T18:03:08.218Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2025-10-28T18:03:13.556Z] <<< [apiv2][status] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions 200
+[debug] [2025-10-28T18:03:13.556Z] <<< [apiv2][body] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[info] 
+[info] === Deploying to 'ecomm-f0ae6'...
+[info] 
+[info] i  deploying functions 
+[debug] [2025-10-28T18:03:13.575Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:13.575Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:13.576Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 [none]
+[debug] [2025-10-28T18:03:17.280Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 200
+[debug] [2025-10-28T18:03:17.281Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 {"projectNumber":"120976159108","projectId":"ecomm-f0ae6","lifecycleState":"ACTIVE","name":"ecomm","labels":{"firebase":"enabled"},"createTime":"2023-04-05T15:23:43.152787Z"}
+[info] i  functions: preparing codebase default for deployment 
+[info] i  functions: ensuring required API cloudfunctions.googleapis.com is enabled... 
+[info] i  functions: ensuring required API cloudbuild.googleapis.com is enabled... 
+[info] i  artifactregistry: ensuring required API artifactregistry.googleapis.com is enabled... 
+[debug] [2025-10-28T18:03:17.292Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:17.292Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:17.293Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ecomm-f0ae6/adminSdkConfig [none]
+[debug] [2025-10-28T18:03:28.492Z] *** [apiv2] error from fetch(https://firebase.googleapis.com/v1beta1/projects/ecomm-f0ae6/adminSdkConfig, {"headers":{},"method":"GET"}): FetchError: request to https://firebase.googleapis.com/v1beta1/projects/ecomm-f0ae6/adminSdkConfig failed, reason: getaddrinfo ENOTFOUND firebase.googleapis.com
+[debug] [2025-10-28T18:03:33.542Z] Error: Timed out.
+    at Timeout._onTimeout (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\utils.js:275:49)
+    at listOnTimeout (node:internal/timers:581:17)
+    at process.processTimers (node:internal/timers:519:7)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2025-10-28T18:03:50.161Z] ----------------------------------------------------------------------
+[debug] [2025-10-28T18:03:50.178Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only functions:createOrder
+[debug] [2025-10-28T18:03:50.180Z] CLI Version:   14.22.0
+[debug] [2025-10-28T18:03:50.184Z] Platform:      win32
+[debug] [2025-10-28T18:03:50.186Z] Node Version:  v20.18.0
+[debug] [2025-10-28T18:03:50.187Z] Time:          Tue Oct 28 2025 19:03:50 GMT+0100 (UTC+01:00)
+[debug] [2025-10-28T18:03:50.188Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-10-28T18:03:51.111Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"headers"}
+[debug] [2025-10-28T18:03:51.131Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-10-28T18:03:51.132Z] > authorizing via signed-in user (rigolaz@gmail.com)
+[debug] [2025-10-28T18:03:51.133Z] [iam] checking project ecomm-f0ae6 for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[debug] [2025-10-28T18:03:51.135Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:51.137Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:51.141Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions [none]
+[debug] [2025-10-28T18:03:51.141Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions x-goog-quota-user=projects/ecomm-f0ae6
+[debug] [2025-10-28T18:03:51.142Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-10-28T18:03:54.847Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions 200
+[debug] [2025-10-28T18:03:54.848Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-10-28T18:03:54.848Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:54.848Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:03:54.849Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2025-10-28T18:03:54.849Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2025-10-28T18:08:08.546Z] *** [apiv2] error from fetch(https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions, {"headers":{},"method":"POST","body":"{\"permissions\":[\"iam.serviceAccounts.actAs\"]}"}): FetchError: request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions failed, reason: read ECONNRESET
+[debug] [2025-10-28T18:08:08.547Z] [functions] service account IAM check errored, deploy may fail: Failed to make request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"name":"FirebaseError","children":[],"exit":1,"message":"Failed to make request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions","original":{"message":"request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions failed, reason: read ECONNRESET","type":"system","errno":"ECONNRESET","code":"ECONNRESET"},"status":500}
+[info] 
+[info] === Deploying to 'ecomm-f0ae6'...
+[info] 
+[info] i  deploying functions 
+[debug] [2025-10-28T18:08:08.559Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:08:08.559Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:08:08.560Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 [none]
+[debug] [2025-10-28T18:08:19.768Z] *** [apiv2] error from fetch(https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6, {"headers":{},"method":"GET"}): FetchError: request to https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 failed, reason: getaddrinfo ENOTFOUND cloudresourcemanager.googleapis.com
+[debug] [2025-10-28T18:08:24.793Z] Error: Timed out.
+    at Timeout._onTimeout (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\utils.js:275:49)
+    at listOnTimeout (node:internal/timers:581:17)
+    at process.processTimers (node:internal/timers:519:7)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2025-10-28T18:12:00.101Z] ----------------------------------------------------------------------
+[debug] [2025-10-28T18:12:00.108Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only functions:createOrder
+[debug] [2025-10-28T18:12:00.109Z] CLI Version:   14.22.0
+[debug] [2025-10-28T18:12:00.109Z] Platform:      win32
+[debug] [2025-10-28T18:12:00.109Z] Node Version:  v20.18.0
+[debug] [2025-10-28T18:12:00.109Z] Time:          Tue Oct 28 2025 19:12:00 GMT+0100 (UTC+01:00)
+[debug] [2025-10-28T18:12:00.110Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-10-28T18:12:00.625Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"headers"}
+[debug] [2025-10-28T18:12:00.633Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-10-28T18:12:00.634Z] > authorizing via signed-in user (rigolaz@gmail.com)
+[debug] [2025-10-28T18:12:00.634Z] [iam] checking project ecomm-f0ae6 for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[debug] [2025-10-28T18:12:00.637Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:12:00.638Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:12:00.640Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions [none]
+[debug] [2025-10-28T18:12:00.640Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions x-goog-quota-user=projects/ecomm-f0ae6
+[debug] [2025-10-28T18:12:00.641Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-10-28T18:12:33.183Z] *** [apiv2] error from fetch(https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions, {"headers":{},"method":"POST","body":"{\"permissions\":[\"cloudfunctions.functions.create\",\"cloudfunctions.functions.delete\",\"cloudfunctions.functions.get\",\"cloudfunctions.functions.list\",\"cloudfunctions.functions.update\",\"cloudfunctions.operations.get\",\"firebase.projects.get\"]}"}): FetchError: request to https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions failed, reason: Client network socket disconnected before secure TLS connection was established
+[debug] [2025-10-28T18:12:33.184Z] [iam] error while checking permissions, command may fail: Failed to make request to https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions
+[debug] [2025-10-28T18:12:33.185Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:12:33.185Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:12:33.185Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2025-10-28T18:12:33.185Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2025-10-28T18:12:44.369Z] *** [apiv2] error from fetch(https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions, {"headers":{},"method":"POST","body":"{\"permissions\":[\"iam.serviceAccounts.actAs\"]}"}): FetchError: request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions failed, reason: getaddrinfo ENOTFOUND iam.googleapis.com
+[debug] [2025-10-28T18:12:44.370Z] [functions] service account IAM check errored, deploy may fail: Failed to make request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"name":"FirebaseError","children":[],"exit":1,"message":"Failed to make request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions","original":{"message":"request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions failed, reason: getaddrinfo ENOTFOUND iam.googleapis.com","type":"system","errno":"ENOTFOUND","code":"ENOTFOUND"},"status":500}
+[info] 
+[info] === Deploying to 'ecomm-f0ae6'...
+[info] 
+[info] i  deploying functions 
+[debug] [2025-10-28T18:12:44.378Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:12:44.378Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:12:44.378Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 [none]
+[debug] [2025-10-28T18:13:12.089Z] *** [apiv2] error from fetch(https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6, {"headers":{},"method":"GET"}): FetchError: request to https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 failed, reason: socket hang up
+[debug] [2025-10-28T18:13:17.111Z] Error: Timed out.
+    at Timeout._onTimeout (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\utils.js:275:49)
+    at listOnTimeout (node:internal/timers:581:17)
+    at process.processTimers (node:internal/timers:519:7)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2025-10-28T18:15:18.241Z] ----------------------------------------------------------------------
+[debug] [2025-10-28T18:15:18.249Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only functions:createOrder
+[debug] [2025-10-28T18:15:18.250Z] CLI Version:   14.22.0
+[debug] [2025-10-28T18:15:18.250Z] Platform:      win32
+[debug] [2025-10-28T18:15:18.250Z] Node Version:  v20.18.0
+[debug] [2025-10-28T18:15:18.251Z] Time:          Tue Oct 28 2025 19:15:18 GMT+0100 (UTC+01:00)
+[debug] [2025-10-28T18:15:18.251Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-10-28T18:15:19.119Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"headers"}
+[debug] [2025-10-28T18:15:19.149Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-10-28T18:15:19.150Z] > authorizing via signed-in user (rigolaz@gmail.com)
+[debug] [2025-10-28T18:15:19.151Z] [iam] checking project ecomm-f0ae6 for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[debug] [2025-10-28T18:15:19.156Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:15:19.157Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:15:19.161Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions [none]
+[debug] [2025-10-28T18:15:19.162Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions x-goog-quota-user=projects/ecomm-f0ae6
+[debug] [2025-10-28T18:15:19.162Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-10-28T18:15:37.915Z] *** [apiv2] error from fetch(https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions, {"headers":{},"method":"POST","body":"{\"permissions\":[\"cloudfunctions.functions.create\",\"cloudfunctions.functions.delete\",\"cloudfunctions.functions.get\",\"cloudfunctions.functions.list\",\"cloudfunctions.functions.update\",\"cloudfunctions.operations.get\",\"firebase.projects.get\"]}"}): FetchError: request to https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions failed, reason: socket hang up
+[debug] [2025-10-28T18:15:37.916Z] [iam] error while checking permissions, command may fail: Failed to make request to https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions
+[debug] [2025-10-28T18:15:37.917Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:15:37.917Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:15:37.918Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2025-10-28T18:15:37.918Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2025-10-28T18:15:53.861Z] <<< [apiv2][status] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions 200
+[debug] [2025-10-28T18:15:53.862Z] <<< [apiv2][body] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[info] 
+[info] === Deploying to 'ecomm-f0ae6'...
+[info] 
+[info] i  deploying functions 
+[debug] [2025-10-28T18:15:54.091Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:15:54.091Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:15:54.093Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 [none]
+[debug] [2025-10-28T18:15:59.642Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 200
+[debug] [2025-10-28T18:15:59.643Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 {"projectNumber":"120976159108","projectId":"ecomm-f0ae6","lifecycleState":"ACTIVE","name":"ecomm","labels":{"firebase":"enabled"},"createTime":"2023-04-05T15:23:43.152787Z"}
+[info] i  functions: preparing codebase default for deployment 
+[info] i  functions: ensuring required API cloudfunctions.googleapis.com is enabled... 
+[info] i  functions: ensuring required API cloudbuild.googleapis.com is enabled... 
+[info] i  artifactregistry: ensuring required API artifactregistry.googleapis.com is enabled... 
+[debug] [2025-10-28T18:15:59.657Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:15:59.657Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:15:59.658Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ecomm-f0ae6/adminSdkConfig [none]
+[debug] [2025-10-28T18:16:09.727Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ecomm-f0ae6/adminSdkConfig 200
+[debug] [2025-10-28T18:16:09.727Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ecomm-f0ae6/adminSdkConfig {"projectId":"ecomm-f0ae6","storageBucket":"ecomm-f0ae6.appspot.com","locationId":"us-central"}
+[debug] [2025-10-28T18:16:09.729Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:09.729Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:09.730Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs [none]
+[debug] [2025-10-28T18:16:15.199Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs 200
+[debug] [2025-10-28T18:16:15.200Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs {"configs":[{"name":"projects/ecomm-f0ae6/configs/pi"}]}
+[debug] [2025-10-28T18:16:15.200Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.201Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.201Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables [none]
+[debug] [2025-10-28T18:16:15.872Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables 200
+[debug] [2025-10-28T18:16:15.872Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables {"variables":[{"name":"projects/ecomm-f0ae6/configs/pi/variables/key","updateTime":"2025-09-15T20:52:53.745686576Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/sandbox","updateTime":"2025-10-13T22:10:24.109048653Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/sandbox_key","updateTime":"2025-10-08T02:16:31.898644619Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/secret_key","updateTime":"2025-10-03T21:46:35.540837614Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/api_key","updateTime":"2025-10-08T02:13:36.039969650Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/apikey","updateTime":"2025-10-13T22:10:23.464814501Z"}]}
+[debug] [2025-10-28T18:16:15.873Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.873Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.873Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.873Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.873Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.874Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.874Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.874Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.874Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.874Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.875Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.875Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:16:15.875Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/key [none]
+[debug] [2025-10-28T18:16:15.876Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox [none]
+[debug] [2025-10-28T18:16:15.878Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox_key [none]
+[debug] [2025-10-28T18:16:15.880Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/secret_key [none]
+[debug] [2025-10-28T18:16:15.883Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/api_key [none]
+[debug] [2025-10-28T18:16:15.887Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey [none]
+[debug] [2025-10-28T18:16:16.706Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/key 200
+[debug] [2025-10-28T18:16:16.706Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/key {"name":"projects/ecomm-f0ae6/configs/pi/variables/key","updateTime":"2025-09-15T20:52:53.745686576Z","text":"xxyg6arjdqzxdlwakdempeqatfx45ehz1uwhh3zxilyovixhw08gpymgwivpsfnt"}
+[debug] [2025-10-28T18:16:23.213Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox_key 200
+[debug] [2025-10-28T18:16:23.214Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox_key {"name":"projects/ecomm-f0ae6/configs/pi/variables/sandbox_key","updateTime":"2025-10-08T02:16:31.898644619Z","text":"0x3ttwrskfwjcloygyng30kzhx2ph6hrp3fnwt3mbunlmejffk87hqystybtjpg1"}
+[debug] [2025-10-28T18:16:23.222Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/secret_key 200
+[debug] [2025-10-28T18:16:23.223Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/secret_key {"name":"projects/ecomm-f0ae6/configs/pi/variables/secret_key","updateTime":"2025-10-03T21:46:35.540837614Z","text":"baby clerk illness alley exile conduct found cricket father immense close icon throw mechanic hungry soccer drama calm urban town lemon unaware search biology"}
+[debug] [2025-10-28T18:16:24.011Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox 200
+[debug] [2025-10-28T18:16:24.011Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox {"name":"projects/ecomm-f0ae6/configs/pi/variables/sandbox","updateTime":"2025-10-13T22:10:24.109048653Z","text":"true"}
+[debug] [2025-10-28T18:16:24.616Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/api_key 200
+[debug] [2025-10-28T18:16:24.616Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/api_key {"name":"projects/ecomm-f0ae6/configs/pi/variables/api_key","updateTime":"2025-10-08T02:13:36.039969650Z","text":"0x3ttwrskfwjcloygyng30kzhx2ph6hrp3fnwt3mbunlmejffk87hqystybtjpg1"}
+[debug] [2025-10-28T18:16:33.073Z] *** [apiv2] error from fetch(https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey, {"headers":{},"method":"GET"}): FetchError: request to https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey failed, reason: socket hang up
+[debug] Failed to make request to https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey
+[debug] [2025-10-28T18:16:33.073Z] Got unexpected error from Runtime Config; it has no status code: Failed to make request to https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey {"name":"FirebaseError","children":[],"exit":1,"message":"Failed to make request to https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey","original":{"message":"request to https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey failed, reason: socket hang up","type":"system","errno":"ECONNRESET","code":"ECONNRESET"},"status":500,"level":"debug"}
+[debug] [2025-10-28T18:16:38.093Z] Error: Timed out.
+    at Timeout._onTimeout (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\utils.js:275:49)
+    at listOnTimeout (node:internal/timers:581:17)
+    at process.processTimers (node:internal/timers:519:7)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2025-10-28T18:17:57.856Z] ----------------------------------------------------------------------
+[debug] [2025-10-28T18:17:57.863Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only functions:createOrder
+[debug] [2025-10-28T18:17:57.864Z] CLI Version:   14.22.0
+[debug] [2025-10-28T18:17:57.864Z] Platform:      win32
+[debug] [2025-10-28T18:17:57.864Z] Node Version:  v20.18.0
+[debug] [2025-10-28T18:17:57.864Z] Time:          Tue Oct 28 2025 19:17:57 GMT+0100 (UTC+01:00)
+[debug] [2025-10-28T18:17:57.865Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-10-28T18:17:58.494Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"headers"}
+[debug] [2025-10-28T18:17:58.502Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-10-28T18:17:58.503Z] > authorizing via signed-in user (rigolaz@gmail.com)
+[debug] [2025-10-28T18:17:58.504Z] [iam] checking project ecomm-f0ae6 for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[debug] [2025-10-28T18:17:58.506Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:17:58.506Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:17:58.509Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions [none]
+[debug] [2025-10-28T18:17:58.509Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions x-goog-quota-user=projects/ecomm-f0ae6
+[debug] [2025-10-28T18:17:58.510Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-10-28T18:18:00.314Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions 200
+[debug] [2025-10-28T18:18:00.314Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-10-28T18:18:00.315Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:00.315Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:00.316Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2025-10-28T18:18:00.316Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2025-10-28T18:18:24.865Z] *** [apiv2] error from fetch(https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions, {"headers":{},"method":"POST","body":"{\"permissions\":[\"iam.serviceAccounts.actAs\"]}"}): FetchError: request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions failed, reason: socket hang up
+[debug] [2025-10-28T18:18:24.866Z] [functions] service account IAM check errored, deploy may fail: Failed to make request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions {"name":"FirebaseError","children":[],"exit":1,"message":"Failed to make request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions","original":{"message":"request to https://iam.googleapis.com/v1/projects/ecomm-f0ae6/serviceAccounts/ecomm-f0ae6@appspot.gserviceaccount.com:testIamPermissions failed, reason: socket hang up","type":"system","errno":"ECONNRESET","code":"ECONNRESET"},"status":500}
+[info] 
+[info] === Deploying to 'ecomm-f0ae6'...
+[info] 
+[info] i  deploying functions 
+[debug] [2025-10-28T18:18:24.874Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:24.875Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:24.875Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 [none]
+[debug] [2025-10-28T18:18:31.419Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 200
+[debug] [2025-10-28T18:18:31.419Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6 {"projectNumber":"120976159108","projectId":"ecomm-f0ae6","lifecycleState":"ACTIVE","name":"ecomm","labels":{"firebase":"enabled"},"createTime":"2023-04-05T15:23:43.152787Z"}
+[info] i  functions: preparing codebase default for deployment 
+[info] i  functions: ensuring required API cloudfunctions.googleapis.com is enabled... 
+[info] i  functions: ensuring required API cloudbuild.googleapis.com is enabled... 
+[info] i  artifactregistry: ensuring required API artifactregistry.googleapis.com is enabled... 
+[debug] [2025-10-28T18:18:31.428Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:31.429Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:31.429Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ecomm-f0ae6/adminSdkConfig [none]
+[debug] [2025-10-28T18:18:38.676Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ecomm-f0ae6/adminSdkConfig 200
+[debug] [2025-10-28T18:18:38.677Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ecomm-f0ae6/adminSdkConfig {"projectId":"ecomm-f0ae6","storageBucket":"ecomm-f0ae6.appspot.com","locationId":"us-central"}
+[debug] [2025-10-28T18:18:38.678Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:38.678Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:38.678Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs [none]
+[debug] [2025-10-28T18:18:54.252Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs 200
+[debug] [2025-10-28T18:18:54.252Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs {"configs":[{"name":"projects/ecomm-f0ae6/configs/pi"}]}
+[debug] [2025-10-28T18:18:54.253Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:54.253Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:54.253Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables [none]
+[debug] [2025-10-28T18:18:57.333Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables 200
+[debug] [2025-10-28T18:18:57.334Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables {"variables":[{"name":"projects/ecomm-f0ae6/configs/pi/variables/api_key","updateTime":"2025-10-08T02:13:36.039969650Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/apikey","updateTime":"2025-10-13T22:10:23.464814501Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/key","updateTime":"2025-09-15T20:52:53.745686576Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/sandbox","updateTime":"2025-10-13T22:10:24.109048653Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/sandbox_key","updateTime":"2025-10-08T02:16:31.898644619Z"},{"name":"projects/ecomm-f0ae6/configs/pi/variables/secret_key","updateTime":"2025-10-03T21:46:35.540837614Z"}]}
+[debug] [2025-10-28T18:18:57.334Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.335Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.335Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.335Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.335Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.335Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.335Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.335Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.336Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.336Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.336Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.336Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:18:57.336Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/api_key [none]
+[debug] [2025-10-28T18:18:57.337Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey [none]
+[debug] [2025-10-28T18:18:57.339Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/key [none]
+[debug] [2025-10-28T18:18:57.340Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox [none]
+[debug] [2025-10-28T18:18:57.342Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox_key [none]
+[debug] [2025-10-28T18:18:57.344Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/secret_key [none]
+[debug] [2025-10-28T18:18:57.878Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/api_key 200
+[debug] [2025-10-28T18:18:57.878Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/api_key {"name":"projects/ecomm-f0ae6/configs/pi/variables/api_key","updateTime":"2025-10-08T02:13:36.039969650Z","text":"0x3ttwrskfwjcloygyng30kzhx2ph6hrp3fnwt3mbunlmejffk87hqystybtjpg1"}
+[debug] [2025-10-28T18:19:01.807Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey 200
+[debug] [2025-10-28T18:19:01.807Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/apikey {"name":"projects/ecomm-f0ae6/configs/pi/variables/apikey","updateTime":"2025-10-13T22:10:23.464814501Z","text":"0x3ttwrskfwjcloygyng30kzhx2ph6hrp3fnwt3mbunlmejffk87hqystybtjpg1"}
+[debug] [2025-10-28T18:19:02.361Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/secret_key 200
+[debug] [2025-10-28T18:19:02.362Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/secret_key {"name":"projects/ecomm-f0ae6/configs/pi/variables/secret_key","updateTime":"2025-10-03T21:46:35.540837614Z","text":"baby clerk illness alley exile conduct found cricket father immense close icon throw mechanic hungry soccer drama calm urban town lemon unaware search biology"}
+[debug] [2025-10-28T18:19:02.657Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox 200
+[debug] [2025-10-28T18:19:02.657Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox {"name":"projects/ecomm-f0ae6/configs/pi/variables/sandbox","updateTime":"2025-10-13T22:10:24.109048653Z","text":"true"}
+[debug] [2025-10-28T18:19:03.751Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox_key 200
+[debug] [2025-10-28T18:19:03.751Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/sandbox_key {"name":"projects/ecomm-f0ae6/configs/pi/variables/sandbox_key","updateTime":"2025-10-08T02:16:31.898644619Z","text":"0x3ttwrskfwjcloygyng30kzhx2ph6hrp3fnwt3mbunlmejffk87hqystybtjpg1"}
+[debug] [2025-10-28T18:19:11.511Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/key 200
+[debug] [2025-10-28T18:19:11.512Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/ecomm-f0ae6/configs/pi/variables/key {"name":"projects/ecomm-f0ae6/configs/pi/variables/key","updateTime":"2025-09-15T20:52:53.745686576Z","text":"xxyg6arjdqzxdlwakdempeqatfx45ehz1uwhh3zxilyovixhw08gpymgwivpsfnt"}
+[debug] [2025-10-28T18:19:11.553Z] Validating nodejs source
+[debug] [2025-10-28T18:19:21.828Z] checkFunctionsSDKVersion was unable to fetch information from NPM Error: spawnSync C:\WINDOWS\system32\cmd.exe ETIMEDOUT
+    at Object.spawnSync (node:internal/child_process:1124:20)
+    at Object.spawnSync (node:child_process:877:24)
+    at Function.spawnSync [as sync] (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\cross-spawn\index.js:26:23)
+    at Object.getLatestSDKVersion (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\runtimes\node\versioning.js:54:25)
+    at Object.checkFunctionsSDKVersion (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\runtimes\node\versioning.js:74:32)
+    at Delegate.validate (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\runtimes\node\index.js:89:20)
+    at loadCodebases (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\prepare.js:312:31)
+    at async prepare (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\prepare.js:62:24)
+    at async chain (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\index.js:43:9)
+    at async deploy (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\index.js:123:9)
+[debug] [2025-10-28T18:19:21.830Z] > [functions] package.json contents: {
+  "name": "functions",
+  "type": "module",
+  "description": "Cloud Functions for Firebase with Pi Payment integration",
+  "scripts": {
+    "build": "",
+    "serve": "firebase emulators:start --only functions",
+    "shell": "firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "check:validation": "ls -la build/validation-key.txt && echo 'File content:' && cat build/validation-key.txt",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "dotenv": "^16.6.1",
+    "firebase-admin": "^13.5.0",
+    "firebase-functions": "^6.4.0",
+    "pi-backend": "^0.1.3"
+  },
+  "devDependencies": {
+    "eslint": "^8.15.0",
+    "eslint-config-google": "^0.14.0",
+    "firebase-functions-test": "^3.1.0"
+  },
+  "private": true
+}
+[debug] [2025-10-28T18:19:21.831Z] Building nodejs source
+[info] i  functions: Loading and analyzing source code for codebase default to determine what to deploy 
+[debug] [2025-10-28T18:19:21.835Z] Could not find functions.yaml. Must use http discovery
+[debug] [2025-10-28T18:19:21.869Z] Found firebase-functions binary at 'D:\Website\sapi\functions\node_modules\.bin\firebase-functions'
+[info] Serving at port 8671
+
+[debug] [2025-10-28T18:19:25.350Z] Got response from /__/functions.yaml {"endpoints":{"createOrder":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","labels":{},"httpsTrigger":{},"entryPoint":"createOrder"},"onCancel":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","labels":{},"httpsTrigger":{},"entryPoint":"onCancel"},"onIncompletePaymentFound":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","labels":{},"httpsTrigger":{},"entryPoint":"onIncompletePaymentFound"},"onReadyForServerApproval":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","labels":{},"httpsTrigger":{},"entryPoint":"onReadyForServerApproval"},"onReadyForServerCompletion":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","labels":{},"httpsTrigger":{},"entryPoint":"onReadyForServerCompletion"},"updateOrderStatus":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","labels":{},"httpsTrigger":{},"entryPoint":"updateOrderStatus"}},"specVersion":"v1alpha1","requiredAPIs":[],"extensions":{}}
+[info] i  extensions: ensuring required API firebaseextensions.googleapis.com is enabled... 
+[debug] [2025-10-28T18:19:29.443Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-10-28T18:19:29.443Z] > authorizing via signed-in user (rigolaz@gmail.com)
+[debug] [2025-10-28T18:19:29.443Z] [iam] checking project ecomm-f0ae6 for permissions ["firebase.projects.get","firebaseextensions.instances.list"]
+[debug] [2025-10-28T18:19:29.444Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:19:29.444Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:19:29.444Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions [none]
+[debug] [2025-10-28T18:19:29.445Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions x-goog-quota-user=projects/ecomm-f0ae6
+[debug] [2025-10-28T18:19:29.445Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions {"permissions":["firebase.projects.get","firebaseextensions.instances.list"]}
+[debug] [2025-10-28T18:19:53.324Z] *** [apiv2] error from fetch(https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions, {"headers":{},"method":"POST","body":"{\"permissions\":[\"firebase.projects.get\",\"firebaseextensions.instances.list\"]}"}): FetchError: request to https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions failed, reason: 
+[debug] [2025-10-28T18:19:53.325Z] [iam] error while checking permissions, command may fail: Failed to make request to https://cloudresourcemanager.googleapis.com/v1/projects/ecomm-f0ae6:testIamPermissions
+[debug] [2025-10-28T18:19:53.327Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:19:53.327Z] Checked if tokens are valid: true, expires at: 1761678184035
+[debug] [2025-10-28T18:19:53.330Z] >>> [apiv2][query] GET https://firebaseextensions.googleapis.com/v1beta/projects/ecomm-f0ae6/instances pageSize=100&pageToken=
+[debug] [2025-10-28T18:20:04.539Z] *** [apiv2] error from fetch(https://firebaseextensions.googleapis.com/v1beta/projects/ecomm-f0ae6/instances?pageSize=100&pageToken=, {"headers":{},"method":"GET"}): FetchError: request to https://firebaseextensions.googleapis.com/v1beta/projects/ecomm-f0ae6/instances?pageSize=100&pageToken= failed, reason: getaddrinfo ENOTFOUND firebaseextensions.googleapis.com
+[debug] [2025-10-28T18:20:09.556Z] Error: Timed out.
+    at Timeout._onTimeout (C:\Users\lenovo\AppData\Roaming\npm\node_modules\firebase-tools\lib\utils.js:275:49)
+    at listOnTimeout (node:internal/timers:581:17)
+    at process.processTimers (node:internal/timers:519:7)
+[error] 
+[error] Error: An unexpected error has occurred.

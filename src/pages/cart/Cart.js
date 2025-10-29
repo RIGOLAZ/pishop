@@ -38,18 +38,14 @@ import { Link } from "react-router-dom";
 /* ---------------------------------------------------------
    1.  CONFIG AXIOS
 -----------------------------------------------------------*/
-// Cart.js  (haut du fichier)
-const FUNCTIONS_URL = process.env.REACT_APP_FUNCTIONS_URL ||
-                      'https://us-central1-ecomm-f0ae6.cloudfunctions.net';
+const FUNCTIONS_URL = "https://us-central1-ecomm-f0ae6.cloudfunctions.net";
 const ax = axios.create({ timeout: 20000 });
 
-const onReadyForServerApproval = async (paymentId) => {
-  await axios.post(
-    `${FUNCTIONS_URL}/onReadyForServerApproval`,
-    { paymentId },
-    { headers: { 'Content-Type': 'application/json' } }
-  );
-};
+/* ---------------------------------------------------------
+   2.  CALLBACKS PI (noms officiels)
+-----------------------------------------------------------*/
+const onReadyForServerApproval = (paymentId) =>
+  ax.post(`${FUNCTIONS_URL}/onReadyForServerApproval`, { paymentId });
 
 const onReadyForServerCompletion = (paymentId, txid) =>
   ax.post(`${FUNCTIONS_URL}/onReadyForServerCompletion`, { paymentId, txid });
@@ -85,10 +81,9 @@ const Cart = () => {
   const {
     isAuthenticated,
     syncWithSDK,
+    piUser,
     authenticatePi
   } = usePiAuth();
-
-  const [piUser, setPiUser] = useState(null);
 
   // Variables de debug (calculées à chaque rendu)
   const sdkReallyLoaded = typeof window.Pi !== 'undefined';
@@ -102,23 +97,6 @@ const Cart = () => {
     console.log('🔄 Cart - Synchronisation avec SDK Pi');
     syncWithSDK?.();
   }, [syncWithSDK]);
-
-    /* auth Pi au montage */
-    useEffect(() => {
-      if (!window.Pi) return;
-      window.Pi.init({ version: "2.0", sandbox: true });
-      (async () => {
-        try {
-          const auth = await window.Pi.authenticate(
-            ["username", "payments"],
-            onIncompletePaymentFound
-          );
-          setPiUser(auth.user);
-        } catch (e) {
-          console.error("Auth Pi échouée", e);
-        }
-      })();
-    }, []);
 
   // Calcul du panier
   useEffect(() => {
@@ -203,7 +181,7 @@ const Cart = () => {
   // 🔥 Enregistrement dans Firestore (ADMIN)
   const orderForAdmin = {
   orderId,
-  userId: "user_" + (piUser?.uid || "anon"),
+  userId: piUser?.uid || "anon",
   userEmail: piUser?.username || "anon",
   cartItems: cartItems.map((i) => ({
     id: i.id,
@@ -315,7 +293,7 @@ localStorage.setItem(`cart_items_${orderId}`, JSON.stringify(cartItems));
           <span className={isPiBrowser ? styles.connected : styles.disconnected}>
             {isPiBrowser ? '✅ Pi Browser' : '❌ Pi Browser requis'}
           </span>
-          {piUser && piUser.username && (
+          {piUser && (
             <div className={styles.userInfo}>
               <FaUserCheck />
               <span>Connecté: @{piUser.username}</span>

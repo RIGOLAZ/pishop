@@ -18,37 +18,49 @@ const STATUS_COLORS = {
 
 export default function OrderHistory() {
   const { piUser } = usePiAuth();
+  console.log('🔍 piUser brut', piUser);
+
   const userId = piUser?.uid ? `user_${piUser.uid}` : 'anon';
+
   const { data: rawOrders, isLoading } = useFetchCollection('orders');
+  console.log('📦 rawOrders (tous les docs)', rawOrders);
+  
   const [search, setSearch] = useState('');
 
   /* ---------- filtre + recherche ---------- */
   const orders = useMemo(() => {
-    if (!Array.isArray(rawOrders)) return [];
-    let list = rawOrders
-      .map((o) => ({
-        ...o,
-        userId:      String(o.userId || 'anon').trim(),
-        orderAmount: Number(o.orderAmount || 0),
-        cartItems:   Array.isArray(o.cartItems)   ? o.cartItems   : [],
-        createdAt:   o.createdAt ?? new Date().toISOString(),
-        orderStatus: o.orderStatus ?? 'confirmed',
-        txid:        o.txid ?? '',
-      }))
-      .filter((o) => o.userId === userId);
+  if (!Array.isArray(rawOrders)) return [];
 
-    /* barre de recherche */
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      list = list.filter(
-        (o) =>
-          o.orderId.toLowerCase().includes(q) ||
-          (o.userEmail || '').toLowerCase().includes(q) ||
-          (o.cartItems || []).some((i) => i.name?.toLowerCase().includes(q))
-      );
-    }
-    return list;
-  }, [rawOrders, search, userId]);
+  const uid   = piUser?.uid || 'anon';
+  const email = piUser?.username?.toLowerCase() || '';
+  
+
+  let list = rawOrders
+    .map((o) => ({
+      ...o,
+      orderAmount: Number(o.orderAmount || 0),
+      cartItems:   Array.isArray(o.cartItems)   ? o.cartItems   : [],
+      createdAt:   o.createdAt ?? new Date().toISOString(),
+      orderStatus: o.orderStatus ?? 'confirmed',
+    }))
+    .filter((o) => {
+      // 1) match par userId (nouveau format)
+      if (o.userId === uid) return true;
+      // 2) match par e-mail (ancien format ou fallback)
+      if (email && (o.userEmail || '').toLowerCase() === email) return true;
+      return false;
+    });
+
+  if (search.trim()) {
+    const q = search.toLowerCase();
+    list = list.filter(
+      (o) =>
+        o.orderId.toLowerCase().includes(q) ||
+        (o.cartItems || []).some((i) => i.name?.toLowerCase().includes(q))
+    );
+  }
+  return list;
+}, [rawOrders, search, piUser]);
 
   const stepClass = (step, current) =>
     STATUS_FLOW.indexOf(step) <= STATUS_FLOW.indexOf(current) ? styles.active : '';
@@ -90,7 +102,7 @@ export default function OrderHistory() {
       <div className={styles.content}>
         <section className={styles.list}>
           {orders.map((o) => (
-            <article key={o.orderId} className={styles.orderCard}>
+            <article key={o.id} className={styles.orderCard}>
             <div className={styles.left}>
               <img src={o.cartItems[0]?.imageURL} alt={o.cartItems[0]?.name} />
               <div className={styles.info}>
