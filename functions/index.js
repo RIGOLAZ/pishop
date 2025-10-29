@@ -165,3 +165,178 @@ export const createOrder = onRequest(async (req, res) => {
     res.status(500).json({ error: e.message });
   }
 });
+
+// Dans votre fichier Cloud Functions
+export const updateOrderStatus = onRequest(async (req, res) => {
+  res.set('Access-Control-Allow-Origin', '*');
+  res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  
+  if (req.method === 'OPTIONS') {
+    res.status(204).send('');
+    return;
+  }
+
+  try {
+    const { orderId, newStatus } = req.body;
+
+    if (!orderId || !newStatus) {
+      return res.status(400).json({ error: 'Données manquantes' });
+    }
+
+    console.log('🔍 Recherche commande:', orderId);
+
+    const ordersRef = db.collection('orders');
+    let docRef;
+    let docId;
+
+    // Essayer de trouver par ID de document d'abord
+    try {
+      const doc = await ordersRef.doc(orderId).get();
+      if (doc.exists) {
+        docRef = ordersRef.doc(orderId);
+        docId = orderId;
+        console.log('✅ Trouvé par ID document:', orderId);
+      }
+    } catch (error) {
+      // Continuer si l'ID n'est pas valide
+    }
+
+    // Si pas trouvé par ID, chercher par orderId
+    if (!docRef) {
+      const snapshot = await ordersRef.where('orderId', '==', orderId).get();
+      if (!snapshot.empty) {
+        docRef = ordersRef.doc(snapshot.docs[0].id);
+        docId = snapshot.docs[0].id;
+        console.log('✅ Trouvé par orderId:', orderId, '→ ID doc:', docId);
+      }
+    }
+
+    if (!docRef) {
+      console.log('❌ Commande non trouvée:', orderId);
+      return res.status(404).json({ error: 'Commande non trouvée' });
+    }
+
+    // Mettre à jour
+    await docRef.update({
+      orderStatus: newStatus,
+      updatedAt: new Date().toISOString()
+    });
+
+    console.log('✅ Mis à jour:', { orderId, newStatus, docId });
+
+    return res.json({ 
+      success: true, 
+      message: 'Statut mis à jour',
+      orderId,
+      newStatus
+    });
+
+  } catch (error) {
+    console.error('💥 Erreur:', error);
+    return res.status(500).json({ error: error.message });
+  }
+});
+
+export const getUserOrders = onRequest(async (req, res) => {
+  // Configuration CORS
+  res.set('Access-Control-Allow-Origin', '*');
+  res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+  // Gérer les requêtes OPTIONS pour CORS
+  if (req.method === 'OPTIONS') {
+    return res.status(200).send();
+  }
+
+  // Vérifier que c'est une requête POST
+  if (req.method !== 'POST') {
+    return res.status(405).json({ 
+      success: false, 
+      error: 'Méthode non autorisée. Utilisez POST.' 
+    });
+  }
+
+  try {
+    const { userId, userEmail } = req.body;
+
+    // Validation
+    if (!userId && !userEmail) {
+      return res.status(400).json({ 
+        success: false, 
+        error: 'userId ou userEmail est requis' 
+      });
+    }
+
+    console.log('📦 Récupération commandes utilisateur:', {
+      userId: userId || 'non spécifié',
+      userEmail: userEmail || 'non spécifié',
+      timestamp: new Date().toISOString()
+    });
+
+    // Récupérer les commandes depuis Firestore
+    const ordersRef = db.collection('orders');
+    let query = ordersRef;
+    
+    // Construire la requête selon les identifiants disponibles
+    if (userId && userId !== 'anon') {
+      query = query.where('userId', '==', userId);
+    } else if (userEmail) {
+      query = query.where('userEmail', '==', userEmail.toLowerCase());
+    } else {
+      return res.status(400).json({ 
+        success: false, 
+        error: 'Aucun identifiant valide fourni' 
+      });
+    }
+
+    const snapshot = await query.orderBy('createdAt', 'desc').get();
+    const orders = [];
+
+    snapshot.forEach(doc => {
+      const orderData = doc.data();
+      orders.push({
+        id: doc.id,
+        ...orderData,
+        // Assurer la compatibilité des données
+        orderAmount: Number(orderData.orderAmount || 0),
+        cartItems: Array.isArray(orderData.cartItems) ? orderData.cartItems : [],
+        orderStatus: orderData.orderStatus || 'confirmed',
+        createdAt: orderData.createdAt || new Date().toISOString()
+      });
+    });
+
+    console.log(`✅ ${orders.length} commande(s) trouvée(s) pour l'utilisateur`);
+
+    return res.status(200).json({ 
+      success: true, 
+      orders: orders,
+      count: orders.length,
+      timestamp: new Date().toISOString()
+    });
+
+  } catch (error) {
+    console.error('❌ Erreur récupération commandes:', error);
+
+    // Logger l'erreur
+    try {
+      const errorLogRef = db.collection('error_logs');
+      await errorLogRef.add({
+        function: 'getUserOrders',
+        error: error.message,
+        stack: error.stack,
+        timestamp: new Date().toISOString(),
+        requestBody: req.body
+      });
+    } catch (logError) {
+      console.error('❌ Impossible de logger l\'erreur:', logError);
+    }
+
+    return res.status(500).json({ 
+      success: false, 
+      error: 'Erreur lors de la récupération des commandes',
+      details: process.env.NODE_ENV === 'production' ? undefined : error.message
+    });
+  }
+});
+

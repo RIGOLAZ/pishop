@@ -96,21 +96,43 @@ export default function Orders() {
     const amount = orders.reduce((a, o) => a + (Number(o.orderAmount) || 0), 0);
     return { total, delivered, processing, amount };
   }, [orders]);
+/* ---------- changement d'étape ---------- */
+const handleStatusChange = async (order, newStatus) => {
+  if (STATUS_FLOW.indexOf(newStatus) < STATUS_FLOW.indexOf(order.orderStatus)) return;
+  
+  try {
+    // Préparer les données de requête
+    const requestData = {
+      orderId: order.orderId || order.id,
+      newStatus: newStatus
+    };
 
-  /* ---------- changement d'étape ---------- */
-  const handleStatusChange = async (order, newStatus) => {
-    if (STATUS_FLOW.indexOf(newStatus) < STATUS_FLOW.indexOf(order.orderStatus)) return;
-    try {
-      await axios.post(`${FUNCTIONS_URL}/updateOrderStatus`, {
-        orderId: order.orderId,
-        newStatus,
-      });
+    console.log('🔄 Envoi mise à jour statut:', requestData);
+
+    // Appeler la Cloud Function
+    const response = await axios.post(`${FUNCTIONS_URL}/updateOrderStatus`, requestData);
+    
+    if (response.data.success) {
       alert(`Statut mis à jour : ${STATUS_LABELS[newStatus]}`);
-    } catch (err) {
-      console.error(err.response?.data || err.message);
-      alert('Erreur serveur');
+      
+      // Recharger pour voir les changements
+      window.location.reload();
+    } else {
+      alert('Erreur: ' + (response.data.error || 'Erreur inconnue'));
     }
-  };
+    
+  } catch (err) {
+    console.error('❌ Erreur mise à jour:', err.response?.data || err.message);
+    
+    if (err.response?.data?.error) {
+      alert('Erreur: ' + err.response.data.error);
+    } else {
+      alert('Erreur serveur lors de la mise à jour');
+    }
+  }
+};
+
+/* ---------- Synchronisation avec le client ---------- */
 
   // Debug: Voir les données fusionnées
   useEffect(() => {
