@@ -77,6 +77,24 @@ background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-backg
 .empty{text-align:center;padding:3rem 0}
 .emptyIcon{font-size:3rem;color:var(--text-light);margin-bottom:1rem}
 
+.cellClient {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clientName {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.clientEmail {
+  font-size: 0.75rem;
+  color: #666;
+  font-style: italic;
+}
+
 /* RESPONSIVE */
 @media (max-width:768px){
   .topBar{flex-direction:column;align-items:flex-start}

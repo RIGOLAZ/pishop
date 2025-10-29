@@ -18,49 +18,47 @@ const STATUS_COLORS = {
 
 export default function OrderHistory() {
   const { piUser } = usePiAuth();
-  console.log('🔍 piUser brut', piUser);
-
-  const userId = piUser?.uid ? `user_${piUser.uid}` : 'anon';
-
   const { data: rawOrders, isLoading } = useFetchCollection('orders');
-  console.log('📦 rawOrders (tous les docs)', rawOrders);
-  
   const [search, setSearch] = useState('');
 
-  /* ---------- filtre + recherche ---------- */
+  /* ----- débogage : à retirer en production ----- */
+  console.log('🔍 piUser brut', piUser);
+  console.log('📦 rawOrders (tous les docs)', rawOrders);
+
+  /* ----- identifiant unique = username ----- */
+  const userId   = piUser?.username || 'anon';
+  const userMail = piUser?.username?.toLowerCase() || '';
+
   const orders = useMemo(() => {
-  if (!Array.isArray(rawOrders)) return [];
+    if (!Array.isArray(rawOrders)) return [];
 
-  const uid   = piUser?.uid || 'anon';
-  const email = piUser?.username?.toLowerCase() || '';
-  
+    let list = rawOrders
+      .map((o) => ({
+        ...o,
+        id:          o.id ?? o.orderId,
+        orderAmount: Number(o.orderAmount || 0),
+        cartItems:   Array.isArray(o.cartItems) ? o.cartItems : [],
+        createdAt:   o.createdAt ?? new Date().toISOString(),
+        orderStatus: o.orderStatus ?? 'confirmed',
+      }))
+      /* filtre principal : username (nouveau) ou userEmail (ancien) */
+      .filter((o) => {
+        if (o.userId === userId) return true;                       // nouveau format
+        if (userMail && (o.userEmail || '').toLowerCase() === userMail) return true; // ancien
+        return false;
+      });
 
-  let list = rawOrders
-    .map((o) => ({
-      ...o,
-      orderAmount: Number(o.orderAmount || 0),
-      cartItems:   Array.isArray(o.cartItems)   ? o.cartItems   : [],
-      createdAt:   o.createdAt ?? new Date().toISOString(),
-      orderStatus: o.orderStatus ?? 'confirmed',
-    }))
-    .filter((o) => {
-      // 1) match par userId (nouveau format)
-      if (o.userId === uid) return true;
-      // 2) match par e-mail (ancien format ou fallback)
-      if (email && (o.userEmail || '').toLowerCase() === email) return true;
-      return false;
-    });
-
-  if (search.trim()) {
-    const q = search.toLowerCase();
-    list = list.filter(
-      (o) =>
-        o.orderId.toLowerCase().includes(q) ||
-        (o.cartItems || []).some((i) => i.name?.toLowerCase().includes(q))
-    );
-  }
-  return list;
-}, [rawOrders, search, piUser]);
+    /* barre de recherche */
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      list = list.filter(
+        (o) =>
+          o.orderId.toLowerCase().includes(q) ||
+          (o.cartItems || []).some((i) => i.name?.toLowerCase().includes(q))
+      );
+    }
+    return list;
+  }, [rawOrders, search, userId, userMail]);
 
   const stepClass = (step, current) =>
     STATUS_FLOW.indexOf(step) <= STATUS_FLOW.indexOf(current) ? styles.active : '';
@@ -88,49 +86,58 @@ export default function OrderHistory() {
         <h1><FaBox /> Mes commandes</h1>
         <p className={styles.itemsCount}>{orders.length} commande(s)</p>
         <div className={styles.searchBox}>
-          {/* BARRE DE RECHERCHE */}
-            <FaSearch className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Rechercher une commande..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className={styles.searchInput}
-            />
+          <FaSearch className={styles.searchIcon} />
+          <input
+            type="text"
+            placeholder="Rechercher une commande..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className={styles.searchInput}
+          />
         </div>
-    </div>
+      </div>
+
       <div className={styles.content}>
         <section className={styles.list}>
           {orders.map((o) => (
             <article key={o.id} className={styles.orderCard}>
-            <div className={styles.left}>
-              <img src={o.cartItems[0]?.imageURL} alt={o.cartItems[0]?.name} />
-              <div className={styles.info}>
-                <h3>#{o.orderId}</h3>
-                <p>{new Date(o.createdAt).toLocaleDateString('fr-FR')}</p>
-                <p>{Number(o.orderAmount).toFixed(5)} π</p>
+              <div className={styles.left}>
+                <img src={o.cartItems[0]?.imageURL} alt={o.cartItems[0]?.name} />
+                <div className={styles.info}>
+                  <h3>#{o.orderId}</h3>
+                  <p>{new Date(o.createdAt).toLocaleDateString('fr-FR')}</p>
+                  <p>{o.orderAmount.toFixed(5)} π</p>
+                </div>
               </div>
-            </div>
 
-            <div className={styles.middle}>
-              <div className={styles.stepBar}>
-                {STATUS_FLOW.map((s) => (
-                  <div key={s} className={`${styles.step} ${stepClass(s, o.orderStatus)}`} title={STATUS_LABELS[s]}>
-                    {STATUS_ICONS[s]}
-                  </div>
-                ))}
+              <div className={styles.middle}>
+                <div className={styles.stepBar}>
+                  {STATUS_FLOW.map((s) => (
+                    <div
+                      key={s}
+                      className={`${styles.step} ${stepClass(s, o.orderStatus)}`}
+                      title={STATUS_LABELS[s]}
+                    >
+                      {STATUS_ICONS[s]}
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {/* BOUTONS EN LIGNE – PAS ABSOLUTE */}
-            <div className={styles.right}>
-              <Link to={`/order-details/${o.id}`} className={styles.detailLink}>
-                <FaEye /> Voir détails
-              </Link>
-              <span className={styles.statusBadge} style={{ background: STATUS_COLORS[o.orderStatus]?.bg, color: STATUS_COLORS[o.orderStatus]?.text }}>
-                {STATUS_LABELS[o.orderStatus]}
-              </span>
-            </div>
+              <div className={styles.right}>
+                <Link to={`/order-details/${o.id}`} className={styles.detailLink}>
+                  <FaEye /> Voir détails
+                </Link>
+                <span
+                  className={styles.statusBadge}
+                  style={{
+                    backgroundColor: STATUS_COLORS[o.orderStatus]?.bg,
+                    color: STATUS_COLORS[o.orderStatus]?.text,
+                  }}
+                >
+                  {STATUS_LABELS[o.orderStatus]}
+                </span>
+              </div>
             </article>
           ))}
 

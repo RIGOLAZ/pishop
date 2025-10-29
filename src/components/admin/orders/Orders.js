@@ -1,5 +1,5 @@
 // src/components/admin/orders/Orders.jsx
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import useFetchCollection from '../../../../src/customHooks/useFetchCollection';
 import styles from './Orders.module.css';
 import { FaBox, FaSearch } from 'react-icons/fa';
@@ -32,33 +32,61 @@ const STATUS_COLORS = {
 /* ---------- COMPOSANT ---------- */
 export default function Orders() {
   const { data: rawOrders, isLoading } = useFetchCollection('orders');
+  const { data: users } = useFetchCollection('users'); // ← AJOUT: Récupère les utilisateurs
   const [search, setSearch] = useState('');
   const [sortKey, setSortKey] = useState('createdAt');
   const [sortDir, setSortDir] = useState('desc');
   const [filterStatus, setFilterStatus] = useState('all');
 
-  /* ---------- données filtrées / triées ---------- */
+  /* ---------- Fusion des commandes avec les données utilisateur ---------- */
   const orders = useMemo(() => {
     let list = (rawOrders || []).filter((o) => o.orderId);
-    /*1. Barre de recherche */
-     /* 1. barre de recherche */
+    
+    // Fusionner avec les données utilisateur
+    list = list.map(order => {
+      let userData = {};
+      
+      if (order.userId && users) {
+        // Chercher l'utilisateur par uid
+        const user = users.find(u => u.uid === order.userId);
+        if (user) {
+          userData = {
+            userName: user.displayName || user.username || user.email || 'Utilisateur',
+            userEmail: user.email || 'Email non disponible'
+          };
+        }
+      }
+      
+      return {
+        ...order,
+        // Surcharger avec les données utilisateur si disponibles
+        userName: userData.userName || order.userName || order.userEmail || 'anon',
+        userEmail: userData.userEmail || order.userEmail || 'anon'
+      };
+    });
+
+    /* 1. Barre de recherche */
     if (search.trim()) {
       const q = search.toLowerCase();
       list = list.filter(
         (o) =>
           o.orderId.toLowerCase().includes(q) ||
+          (o.userName || '').toLowerCase().includes(q) ||
           (o.userEmail || '').toLowerCase().includes(q) ||
           (o.cartItems || []).some((i) => i.name?.toLowerCase().includes(q))
       );
     }
+    
     if (filterStatus !== 'all') list = list.filter((o) => o.orderStatus === filterStatus);
+    
     list.sort((a, b) => {
       const v1 = a[sortKey] ?? '';
       const v2 = b[sortKey] ?? '';
       return sortDir === 'asc' ? (v1 > v2 ? 1 : -1) : (v1 < v2 ? 1 : -1);
     });
+    
     return list;
-  }, [rawOrders, search, filterStatus, sortKey, sortDir]);
+  }, [rawOrders, users, search, filterStatus, sortKey, sortDir]);
 
   /* ---------- KPI ---------- */
   const stats = useMemo(() => {
@@ -69,7 +97,7 @@ export default function Orders() {
     return { total, delivered, processing, amount };
   }, [orders]);
 
-  /* ---------- changement d’étape ---------- */
+  /* ---------- changement d'étape ---------- */
   const handleStatusChange = async (order, newStatus) => {
     if (STATUS_FLOW.indexOf(newStatus) < STATUS_FLOW.indexOf(order.orderStatus)) return;
     try {
@@ -79,22 +107,32 @@ export default function Orders() {
       });
       alert(`Statut mis à jour : ${STATUS_LABELS[newStatus]}`);
     } catch (err) {
-  console.error(err.response?.data || err.message);
-  alert('Erreur serveur');
-}
+      console.error(err.response?.data || err.message);
+      alert('Erreur serveur');
+    }
   };
 
-  /* ---------- rendu ---------- */
+  // Debug: Voir les données fusionnées
+  useEffect(() => {
+    if (orders.length > 0) {
+      console.log('🔍 Orders avec données utilisateur:', orders.map(o => ({
+        orderId: o.orderId,
+        userId: o.userId,
+        userName: o.userName,
+        userEmail: o.userEmail
+      })));
+    }
+  }, [orders]);
+
   if (isLoading) return <p className={styles.loading}>Chargement…</p>;
 
   return (
     <div className={styles.container}>
       <div className={styles.topBar}>
-         <h1><FaBox /> Gestion des commandes</h1>
+        <h1><FaBox /> Gestion des commandes</h1>
         <p>{stats.total} commande(s)</p>
         <div className={styles.searchBox}>
           <FaSearch className={styles.searchIcon} />
-          {/* BARRE DE RECHERCHE */}
           <input
             type="text"
             placeholder="Rechercher une commande..."
@@ -145,7 +183,9 @@ export default function Orders() {
                 <th onClick={() => { setSortKey('orderId'); setSortDir((d) => (d === 'asc' ? 'desc' : 'asc')); }}>
                   Commande {sortKey === 'orderId' && (sortDir === 'asc' ? '▲' : '▼')}
                 </th>
-                <th>Client</th>
+                <th onClick={() => { setSortKey('userName'); setSortDir((d) => (d === 'asc' ? 'desc' : 'asc')); }}>
+                  Client {sortKey === 'userName' && (sortDir === 'asc' ? '▲' : '▼')}
+                </th>
                 <th onClick={() => { setSortKey('orderAmount'); setSortDir((d) => (d === 'asc' ? 'desc' : 'asc')); }}>
                   Montant {sortKey === 'orderAmount' && (sortDir === 'asc' ? '▲' : '▼')}
                 </th>
@@ -160,7 +200,14 @@ export default function Orders() {
                     <div className={styles.cellId}>#{o.orderId}</div>
                     <div className={styles.cellDate}>{new Date(o.createdAt).toLocaleDateString('fr-FR')}</div>
                   </td>
-                  <td>{o.userEmail || 'anon'}</td>
+                  <td>
+                    <div className={styles.cellClient}>
+                      <div className={styles.clientName}>@{o.userName}</div>
+                      {o.userEmail && o.userEmail !== o.userName && (
+                        <div className={styles.clientEmail}>{o.userEmail}</div>
+                      )}
+                    </div>
+                  </td>
                   <td>{Number(o.orderAmount || 0).toFixed(5)} π</td>
                   <td>
                     <span className={styles.statusBadge} style={STATUS_COLORS[o.orderStatus]}>
