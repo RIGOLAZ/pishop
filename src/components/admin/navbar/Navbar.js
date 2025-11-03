@@ -8,6 +8,10 @@ export default function Navbar() {
       <NavLink to="/admin/home" className={({ isActive }) => isActive ? styles.active : ''}>
         <i className="icon-dashboard"></i> dashboard
       </NavLink>
+      
+      <NavLink to="/admin/orders" className={({ isActive }) => isActive ? styles.active : ''}>
+        <i className="icon-list"></i> Orders
+      </NavLink>
 
       <NavLink to="/admin/all-products" className={({ isActive }) => isActive ? styles.active : ''}>
         <i className="icon-box"></i> All Products
@@ -23,9 +27,6 @@ export default function Navbar() {
         <i className="icon-map"></i> Pi Boutiques
       </NavLink>
 
-      <NavLink to="/admin/orders" className={({ isActive }) => isActive ? styles.active : ''}>
-        <i className="icon-list"></i> Orders
-      </NavLink>
     </nav>
   );
 }

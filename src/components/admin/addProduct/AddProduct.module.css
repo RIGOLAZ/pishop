@@ -1,7 +1,12 @@
+.product {
+  padding: 0 5rem;
+  min-height: calc(100vh - 7rem);
+  background-color: #f9f9f9;
+}
 .product .card {
   width: 100%;
   max-width: 500px;
-  padding: 1rem;
+  padding: 0 2rem;
 }
 .product form label {
   display: block;
